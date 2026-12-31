@@ -781,7 +781,7 @@
             ];
 
             return (
-                <div className={`w-full space-y-3 ${isActive ? 'block' : 'hidden lg:block'}`}>
+                <div className={`w-full space-y-3 lg:space-y-0 lg:gap-3 lg:h-full lg:min-h-0 ${isActive ? 'block lg:flex lg:flex-col' : 'hidden lg:flex lg:flex-col'}`}>
                     <CustomAlertModal message={alertMsg} onClose={() => setAlertMsg(null)} />
 
                     {saveSuccess && (
@@ -934,7 +934,7 @@
                     )}
 
                     {/* Scanner & Input Control Card */}
-                    <div className="surface-card p-3.5 sm:p-4 space-y-3">
+                    <div className="surface-card p-3.5 sm:p-4 space-y-3 shrink-0">
                         {isScanning ? (
                             <div className="relative rounded-[18px] bg-[#1c1c1e] overflow-hidden">
                                 <div id="reader" className="w-full h-[260px]"></div>
@@ -1025,7 +1025,7 @@
                     </div>
 
                     {/* Cart Card */}
-                    <div className="surface-card relative flex flex-col overflow-hidden">
+                    <div className="surface-card relative flex flex-col overflow-hidden lg:flex-1 lg:min-h-0">
                         {isSaving && (
                             <div className="absolute inset-0 bg-white/88 backdrop-blur-sm z-30 flex flex-col items-center justify-center rounded-[24px]">
                                 <Icon name="loader" size={28} className="text-[#0071e3] mb-2" />
@@ -1033,7 +1033,7 @@
                             </div>
                         )}
 
-                        <div className="flex justify-between items-center px-4 py-3.5 border-b border-black/[0.06]">
+                        <div className="flex justify-between items-center px-4 py-3.5 border-b border-black/[0.06] shrink-0">
                             <div className="flex items-center gap-2 min-w-0">
                                 <h3 className="text-sm font-semibold text-[#1c1c1e] truncate">รายการบิล</h3>
                                 <span className="text-xs font-medium text-[#0071e3] bg-[#eef5ff] px-2.5 py-0.5 rounded-full tabular shrink-0">
@@ -1047,7 +1047,7 @@
                             )}
                         </div>
 
-                        <div className="overflow-y-auto h-[260px] lg:h-[calc(100vh-396px)] lg:min-h-[260px] divide-y divide-black/[0.05] custom-scrollbar">
+                        <div className="overflow-y-auto h-[260px] lg:h-auto lg:flex-1 lg:min-h-0 divide-y divide-black/[0.05] custom-scrollbar">
                             {currentItems.length === 0 ? (
                                 <div className="h-full flex flex-col items-center justify-center px-4">
                                     <div className="w-12 h-12 rounded-full bg-[#f2f2f7] text-[#8e8e93] flex items-center justify-center mb-2.5">
@@ -1116,7 +1116,7 @@
                             )}
                         </div>
 
-                        <div className="p-3.5 border-t border-black/[0.06] bg-white">
+                        <div className="p-3.5 border-t border-black/[0.06] bg-white shrink-0">
                             <button
                                 onClick={() => setShowConfirmModal(true)}
                                 disabled={currentItems.length === 0 || isSaving}
@@ -1128,7 +1128,7 @@
                     </div>
 
                     {lastSavedMessage && (
-                        <div className="surface-card px-4 py-3 flex items-center justify-between gap-3">
+                        <div className="surface-card px-4 py-3 flex items-center justify-between gap-3 shrink-0">
                             <div className="flex items-center gap-3 min-w-0">
                                 <div className="w-9 h-9 rounded-full bg-[#f2f2f7] text-[#48484a] flex items-center justify-center shrink-0">
                                     <Icon name="history" size={16} />
@@ -1486,7 +1486,7 @@
             };
 
             return (
-                <div className={`w-full space-y-3 ${isActive ? 'block' : 'hidden lg:block'}`}>
+                <div className={`w-full space-y-3 lg:space-y-0 lg:gap-3 lg:h-full lg:min-h-0 ${isActive ? 'block lg:flex lg:flex-col' : 'hidden lg:flex lg:flex-col'}`}>
                     <CustomAlertModal message={alertMsg} onClose={() => setAlertMsg(null)} />
 
                     {showCopyModal && (
@@ -1512,7 +1512,7 @@
                     )}
 
                     {/* Top Controls Row (right-side clearance for floating avatar) */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:pr-14">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:pr-14 shrink-0">
                         <div className="surface-card p-3 flex items-center justify-between gap-2.5 pr-14 sm:pr-3">
                             <div className="flex items-center gap-2.5 min-w-0 flex-1">
                                 <div className="w-10 h-10 rounded-[14px] bg-[#eef5ff] text-[#0071e3] flex items-center justify-center shrink-0">
@@ -1552,7 +1552,7 @@
                     </div>
 
                     {/* Monthly Summary + 4 Today KPI Numbers */}
-                    <div className="surface-card p-4 sm:p-5">
+                    <div className="surface-card p-4 sm:p-5 shrink-0">
                         <div className="flex flex-wrap items-end justify-between gap-2 pb-4 border-b border-black/[0.06]">
                             <div>
                                 <div className="text-xs font-medium text-[#6e6e73]">รวมยอดส่งบิลเดือน {formatMonthYearThai(selectedMonth)}</div>
@@ -1587,8 +1587,8 @@
                     </div>
 
                     {/* Main Daily Bar Chart */}
-                    <div className="surface-card overflow-hidden">
-                        <div className="px-4 sm:px-5 py-3.5 border-b border-black/[0.06] flex items-center justify-between gap-2">
+                    <div className="surface-card overflow-hidden lg:flex lg:flex-col lg:flex-1 lg:min-h-0">
+                        <div className="px-4 sm:px-5 py-3.5 border-b border-black/[0.06] flex items-center justify-between gap-2 shrink-0">
                             <h3 className="text-sm font-semibold text-[#1c1c1e] flex items-center gap-2">
                                 <Icon name="chart" size={16} className="text-[#6e6e73]" />
                                 จำนวนเที่ยวรายวัน
@@ -1602,8 +1602,8 @@
                                 </span>
                             </div>
                         </div>
-                        <div className="p-3.5 sm:p-5">
-                            <div className="w-full h-[280px] sm:h-[320px] lg:h-[calc(100vh-368px)] lg:min-h-[280px] relative">
+                        <div className="p-3.5 sm:p-5 lg:flex-1 lg:min-h-0 flex">
+                            <div className="w-full h-[280px] sm:h-[320px] lg:h-full lg:min-h-[180px] relative flex-1">
                                 <canvas ref={chartRef}></canvas>
                             </div>
                         </div>
@@ -1690,7 +1690,7 @@
             }
 
             return (
-                <div className="min-h-screen pb-24 lg:pb-4 relative">
+                <div className="min-h-screen pb-24 lg:pb-0 lg:h-[100dvh] lg:min-h-[620px] lg:overflow-hidden relative">
                     {/* Floating minimal profile avatar (no website header bar) */}
                     <div className="fixed top-4 right-4 sm:top-5 sm:right-5 z-[100]">
                         <button
@@ -1725,8 +1725,8 @@
                     </div>
 
                     {/* Full-width edge-tight workspace with minimal responsive side margins */}
-                    <main className="app-shell pt-3 pb-2">
-                        <div className="grid grid-cols-1 lg:grid-cols-[minmax(350px,42%)_minmax(0,1fr)] gap-3 lg:gap-4 items-start">
+                    <main className="app-shell pt-3 pb-2 lg:h-full lg:py-3 lg:box-border">
+                        <div className="grid grid-cols-1 lg:grid-cols-[minmax(350px,42%)_minmax(0,1fr)] gap-3 lg:gap-4 items-stretch lg:h-full lg:min-h-0">
                             <ScannerTab
                                 isActive={activeTab === 'scan'}
                                 userProfile={userProfile}
