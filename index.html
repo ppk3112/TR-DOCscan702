@@ -7,7 +7,7 @@
     
     <meta name="apple-mobile-web-app-title" content="สแกนส่งบิล">
     <meta name="application-name" content="สแกนส่งบิล">
-    <meta name="theme-color" content="#141415">
+    <meta name="theme-color" content="#111214">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -27,26 +27,6 @@
                     fontFamily: {
                         sans: ['"LINE Seed Sans TH"', 'sans-serif'],
                         mono: ['"JetBrains Mono"', 'monospace'],
-                    },
-                    colors: {
-                        graphite: {
-                            50: '#fafafa',
-                            100: '#f4f4f5',
-                            200: '#e4e4e7',
-                            300: '#d4d4d8',
-                            400: '#a1a1a6',
-                            500: '#737373',
-                            600: '#525252',
-                            700: '#2e2e32',
-                            800: '#232325',
-                            900: '#19191b',
-                            950: '#141415',
-                        }
-                    },
-                    boxShadow: {
-                        'subtle': '0 1px 2px rgba(0, 0, 0, 0.05)',
-                        'floating': '0 8px 24px rgba(0, 0, 0, 0.08)',
-                        'floating-dark': '0 12px 32px rgba(0, 0, 0, 0.45)',
                     }
                 }
             }
@@ -76,30 +56,40 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     
     <style>
-        /* Base Theme: Quiet Graphite Neutral Ramp */
+        /* Design Tokens: Dispatch Manifest Terminal */
         :root {
             --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
-            --bg-page: #f5f5f4;
-            --surface-card: #ffffff;
-            --surface-raised: #f0f0ef;
-            --hairline: rgba(23, 23, 23, 0.08);
-            --text-primary: #171717;
-            --text-secondary: #525252;
-            --text-muted: #737373;
-            --accent: #1d4ed8;
-            --accent-hover: #1e40af;
+            --bg-page: #f2f1ec;
+            --surface: #ffffff;
+            --surface-well: #eae8e1;
+            --surface-hover: #e2dfd7;
+            --border: rgba(22, 22, 20, 0.11);
+            --border-strong: rgba(22, 22, 20, 0.22);
+            --ink: #161614;
+            --ink-secondary: #57554e;
+            --ink-muted: #78756c;
+            --accent: #d9480f;
+            --accent-hover: #c2410c;
+            --accent-soft: rgba(217, 72, 15, 0.09);
+            --accent-ink: #ffffff;
+            --shadow-float: 0 10px 28px rgba(22, 22, 20, 0.10);
         }
 
         .dark {
-            --bg-page: #141415;
-            --surface-card: #19191b;
-            --surface-raised: #232325;
-            --hairline: rgba(237, 237, 237, 0.08);
-            --text-primary: #ededed;
-            --text-secondary: #a1a1a6;
-            --text-muted: #85858b;
-            --accent: #3b82f6;
-            --accent-hover: #2563eb;
+            --bg-page: #111214;
+            --surface: #18191c;
+            --surface-well: #212327;
+            --surface-hover: #2a2d33;
+            --border: rgba(242, 242, 239, 0.09);
+            --border-strong: rgba(242, 242, 239, 0.18);
+            --ink: #f2f2ef;
+            --ink-secondary: #a1a3aa;
+            --ink-muted: #7a7d86;
+            --accent: #f97316;
+            --accent-hover: #ea580c;
+            --accent-soft: rgba(249, 115, 22, 0.12);
+            --accent-ink: #111214;
+            --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.50);
         }
 
         html, body {
@@ -112,16 +102,26 @@
 
         body {
             background-color: var(--bg-page);
-            color: var(--text-primary);
+            color: var(--ink);
             min-height: 100vh;
             padding-bottom: env(safe-area-inset-bottom);
             transition: background-color 180ms var(--ease-ui), color 180ms var(--ease-ui);
         }
 
-        /* Quiet Hairline Borders */
-        .hairline {
-            border-color: var(--hairline);
-        }
+        /* Semantic Surface Utility Classes */
+        .bg-page { background-color: var(--bg-page); }
+        .bg-surface { background-color: var(--surface); }
+        .bg-well { background-color: var(--surface-well); }
+        .text-ink { color: var(--ink); }
+        .text-secondary { color: var(--ink-secondary); }
+        .text-muted { color: var(--ink-muted); }
+        .border-line { border-color: var(--border); }
+        .border-line-strong { border-color: var(--border-strong); }
+        .bg-accent { background-color: var(--accent); color: var(--accent-ink); }
+        .bg-accent:hover:not(:disabled) { background-color: var(--accent-hover); }
+        .text-accent { color: var(--accent); }
+        .bg-accent-soft { background-color: var(--accent-soft); }
+        .shadow-float { box-shadow: var(--shadow-float); }
 
         /* Focus Ring */
         button:focus-visible,
@@ -130,21 +130,33 @@
             outline-offset: 2px;
         }
 
+        /* Tactile Press Feedback */
+        .tap-active {
+            transition: transform 120ms var(--ease-ui), background-color 140ms var(--ease-ui), border-color 140ms var(--ease-ui), color 140ms var(--ease-ui), opacity 140ms var(--ease-ui);
+        }
+        .tap-active:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+
         /* Crisp Scrollbar */
         .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: rgba(115, 115, 115, 0.35); border-radius: 999px; }
-        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background-color: rgba(133, 133, 139, 0.45); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: rgba(120, 117, 108, 0.35); border-radius: 999px; }
 
-        /* Tactile Button Feedback (single easing curve, no transition-all) */
-        .tap-active {
-            transition: transform 140ms var(--ease-ui), background-color 140ms var(--ease-ui), border-color 140ms var(--ease-ui), color 140ms var(--ease-ui), opacity 140ms var(--ease-ui);
+        /* Signature Viewfinder Corner Brackets */
+        .corner-mark {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            pointer-events: none;
+            border-color: currentColor;
         }
-        .tap-active:active:not(:disabled) {
-            transform: scale(0.98);
-        }
+        .corner-tl { top: 10px; left: 10px; border-top: 2px solid; border-left: 2px solid; }
+        .corner-tr { top: 10px; right: 10px; border-top: 2px solid; border-right: 2px solid; }
+        .corner-bl { bottom: 10px; left: 10px; border-bottom: 2px solid; border-left: 2px solid; }
+        .corner-br { bottom: 10px; right: 10px; border-bottom: 2px solid; border-right: 2px solid; }
 
-        /* Functional & Restrained Animations */
+        /* Animations */
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
@@ -162,21 +174,20 @@
             to { opacity: 1; transform: translateY(0); }
         }
         @keyframes laserSweep {
-            0% { top: 12%; opacity: 0; }
+            0% { top: 14%; opacity: 0; }
             15% { opacity: 1; }
             85% { opacity: 1; }
-            100% { top: 88%; opacity: 0; }
+            100% { top: 86%; opacity: 0; }
         }
         .animate-fade-in { animation: fadeIn 180ms var(--ease-ui) forwards; }
         .animate-pop-in { animation: popIn 180ms var(--ease-ui) forwards; }
         .animate-slide-down { animation: slideDown 200ms var(--ease-ui) forwards; }
         .animate-slide-up { animation: slideUp 180ms var(--ease-ui) forwards; }
-        .laser-line { animation: laserSweep 2.2s ease-in-out infinite; }
+        .laser-line { animation: laserSweep 2s ease-in-out infinite; }
 
         /* Html5Qrcode Container Cleanup */
         #reader video {
             object-fit: cover !important;
-            border-radius: 10px;
             width: 100% !important;
             height: 100% !important;
         }
@@ -186,7 +197,7 @@
         /* Dark Mode Native Date/Month Picker Icon Invert */
         .dark input[type="date"]::-webkit-calendar-picker-indicator,
         .dark input[type="month"]::-webkit-calendar-picker-indicator {
-            filter: invert(0.8);
+            filter: invert(0.85);
             cursor: pointer;
         }
         input[type="date"]::-webkit-calendar-picker-indicator,
@@ -194,6 +205,14 @@
             cursor: pointer;
         }
         .tabular-nums { font-variant-numeric: tabular-nums; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -209,15 +228,12 @@
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
             rootEl.innerHTML = `
-                <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; font-family: 'LINE Seed Sans TH', sans-serif; background: #f5f5f4;">
-                    <div style="max-width: 400px; width: 100%; background: #ffffff; border: 1px solid rgba(23,23,23,0.08); border-radius: 16px; padding: 28px; text-align: center;">
-                        <div style="width: 48px; height: 48px; border-radius: 12px; background: #fef2f2; color: #dc2626; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 20px;">
-                            <i class="fa-solid fa-triangle-exclamation"></i>
-                        </div>
-                        <h3 style="font-size: 18px; font-weight: 600; color: #171717; margin-bottom: 8px;">พบข้อผิดพลาดของระบบ</h3>
-                        <p style="font-size: 14px; color: #525252; margin-bottom: 16px;">ระบบอาจโดนบล็อกการทำงาน หรือแคชเบราว์เซอร์มีปัญหา</p>
-                        <pre style="text-align: left; background: #fafafa; color: #b91c1c; padding: 12px; border-radius: 8px; font-size: 12px; overflow-x: auto; margin-bottom: 20px; border: 1px solid #fecaca;">${safeMsg}</pre>
-                        <button onclick="window.location.reload(true)" style="width: 100%; height: 44px; background: #171717; color: white; border: none; border-radius: 8px; font-family: 'LINE Seed Sans TH', sans-serif; font-weight: 500; font-size: 14px; cursor: pointer;">รีเฟรชหน้าเว็บ</button>
+                <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; font-family: 'LINE Seed Sans TH', sans-serif; background: #f2f1ec;">
+                    <div style="max-width: 400px; width: 100%; background: #ffffff; border: 1px solid rgba(22,22,20,0.12); border-radius: 12px; padding: 28px;">
+                        <h3 style="font-size: 18px; font-weight: 600; color: #161614; margin: 0 0 6px;">พบข้อผิดพลาดของระบบ</h3>
+                        <p style="font-size: 14px; color: #57554e; margin: 0 0 16px;">ระบบอาจโดนบล็อกการทำงาน หรือแคชเบราว์เซอร์มีปัญหา</p>
+                        <pre style="text-align: left; background: #eae8e1; color: #b91c1c; padding: 12px; border-radius: 6px; font-size: 12px; overflow-x: auto; margin: 0 0 20px;">${safeMsg}</pre>
+                        <button onclick="window.location.reload(true)" style="width: 100%; height: 44px; background: #161614; color: white; border: none; border-radius: 6px; font-family: 'LINE Seed Sans TH', sans-serif; font-weight: 500; font-size: 14px; cursor: pointer;">รีเฟรชหน้าเว็บ</button>
                     </div>
                 </div>
             `;
@@ -393,16 +409,13 @@
             render() {
                 if (this.state.hasError) {
                     return (
-                        <div className="min-h-screen flex items-center justify-center p-6 bg-[#f5f5f4] dark:bg-[#141415]">
-                            <div className="max-w-sm w-full bg-white dark:bg-[#19191b] border hairline rounded-2xl p-6 text-center shadow-floating dark:shadow-floating-dark">
-                                <div className="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 flex items-center justify-center mx-auto mb-4 text-xl">
-                                    <i className="fa-solid fa-bug"></i>
-                                </div>
-                                <h2 className="text-lg font-semibold text-[#171717] dark:text-[#ededed] mb-2">เกิดข้อผิดพลาดชั่วคราว</h2>
-                                <p className="text-xs text-[#737373] dark:text-[#85858b] mb-5 break-words">{this.state.errorMessage}</p>
+                        <div className="min-h-screen flex items-center justify-center p-6 bg-page">
+                            <div className="max-w-sm w-full bg-surface border border-line rounded-xl p-6 shadow-float">
+                                <h2 className="text-lg font-semibold text-ink mb-2">เกิดข้อผิดพลาดชั่วคราว</h2>
+                                <p className="text-xs text-muted mb-5 break-words">{this.state.errorMessage}</p>
                                 <button
                                     onClick={() => window.location.reload()}
-                                    className="tap-active w-full h-11 bg-[#171717] dark:bg-[#ededed] text-white dark:text-[#141415] rounded-lg font-medium text-sm"
+                                    className="tap-active w-full h-11 bg-accent rounded-md font-medium text-sm"
                                 >
                                     โหลดหน้าเว็บใหม่
                                 </button>
@@ -430,24 +443,24 @@
         const ToastBanner = ({ toast, onClose }) => {
             if (!toast) return null;
             const styles = {
-                success: 'bg-[#171717] dark:bg-[#232325] text-white border-emerald-500/40',
-                error: 'bg-[#dc2626] text-white border-red-400/40',
-                warning: 'bg-[#171717] dark:bg-[#232325] text-white border-amber-500/50',
-                info: 'bg-[#171717] dark:bg-[#232325] text-white border-white/10',
+                success: 'bg-[#161614] dark:bg-[#f2f2ef] text-[#f2f2ef] dark:text-[#111214]',
+                error: 'bg-[#b91c1c] text-white',
+                warning: 'bg-[#d9480f] text-white',
+                info: 'bg-[#161614] dark:bg-[#212327] text-[#f2f2ef]',
             };
             const dotColors = {
                 success: 'bg-emerald-500',
                 error: 'bg-white',
-                warning: 'bg-amber-400',
+                warning: 'bg-amber-200',
                 info: 'bg-neutral-400',
             };
             return (
                 <ModalPortal>
                     <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[1400] px-4 w-full max-w-md pointer-events-none">
-                        <div className={`pointer-events-auto animate-slide-down flex items-center gap-3 px-4 py-3 rounded-xl border shadow-floating dark:shadow-floating-dark ${styles[toast.type || 'info']}`}>
+                        <div className={`pointer-events-auto animate-slide-down flex items-center gap-3 px-4 py-3 rounded-lg shadow-float border border-white/10 ${styles[toast.type || 'info']}`}>
                             <span className={`w-2 h-2 rounded-full shrink-0 ${dotColors[toast.type || 'info']}`}></span>
                             <p className="text-sm font-medium flex-1 leading-snug">{toast.message}</p>
-                            <button onClick={onClose} className="w-7 h-7 rounded-md flex items-center justify-center opacity-70 hover:opacity-100 shrink-0 tap-active" aria-label="ปิด">
+                            <button onClick={onClose} className="w-7 h-7 rounded flex items-center justify-center opacity-70 hover:opacity-100 shrink-0 tap-active" aria-label="ปิด">
                                 <i className="fa-solid fa-xmark text-xs"></i>
                             </button>
                         </div>
@@ -460,20 +473,18 @@
             if (!message) return null;
             return (
                 <ModalPortal>
-                    <div className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-[1200] flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
-                        <div className="animate-pop-in my-auto bg-white dark:bg-[#19191b] border hairline rounded-2xl p-6 w-full max-w-sm shadow-floating dark:shadow-floating-dark">
-                            <div className="flex items-start gap-3 mb-4">
-                                <div className="w-9 h-9 bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 rounded-lg flex items-center justify-center shrink-0">
-                                    <i className="fa-solid fa-circle-exclamation text-base"></i>
-                                </div>
+                    <div className="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-[1200] flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
+                        <div className="animate-pop-in my-auto bg-surface border border-line rounded-xl p-6 w-full max-w-sm shadow-float">
+                            <div className="flex items-start gap-3 mb-5">
+                                <i className="fa-solid fa-circle-exclamation text-[#b91c1c] dark:text-[#ef4444] text-lg mt-0.5 shrink-0"></i>
                                 <div className="min-w-0">
-                                    <h3 className="text-base font-semibold text-[#171717] dark:text-[#ededed]">แจ้งเตือน</h3>
-                                    <p className="text-sm text-[#525252] dark:text-[#a1a1a6] mt-1 whitespace-pre-wrap leading-relaxed">{message}</p>
+                                    <h3 className="text-base font-semibold text-ink">แจ้งเตือน</h3>
+                                    <p className="text-sm text-secondary mt-1 whitespace-pre-wrap leading-relaxed">{message}</p>
                                 </div>
                             </div>
                             <button
                                 onClick={onClose}
-                                className="tap-active w-full h-11 bg-[#171717] dark:bg-[#ededed] hover:opacity-90 text-white dark:text-[#141415] rounded-lg font-medium text-sm"
+                                className="tap-active w-full h-11 bg-[#161614] dark:bg-[#f2f2ef] text-[#f2f2ef] dark:text-[#111214] rounded-md font-medium text-sm"
                             >
                                 ตกลง
                             </button>
@@ -487,28 +498,30 @@
             if (!isOpen) return null;
             return (
                 <ModalPortal>
-                    <div className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-[1000] flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
-                        <div className="animate-pop-in my-auto bg-white dark:bg-[#19191b] border hairline rounded-2xl p-6 w-full max-w-md shadow-floating dark:shadow-floating-dark">
-                            <div className="flex items-center justify-between gap-3 mb-4">
+                    <div className="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-[1000] flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
+                        <div className="animate-pop-in my-auto bg-surface border border-line rounded-xl w-full max-w-md shadow-float overflow-hidden">
+                            <div className="flex items-center justify-between gap-3 px-6 py-4 border-b border-line">
                                 <div className="min-w-0">
-                                    <h3 className="text-base font-semibold text-[#171717] dark:text-[#ededed]">{title}</h3>
-                                    <p className="text-xs text-[#737373] dark:text-[#85858b] mt-0.5">พร้อมวางในกลุ่ม LINE</p>
+                                    <h3 className="text-base font-semibold text-ink">{title}</h3>
+                                    <p className="text-xs text-muted mt-0.5">พร้อมวางในกลุ่ม LINE</p>
                                 </div>
                                 <button
                                     onClick={onClose}
-                                    className="tap-active w-8 h-8 rounded-lg bg-[#f0f0ef] dark:bg-[#232325] text-[#525252] dark:text-[#a1a1a6] hover:text-[#171717] dark:hover:text-[#ededed] flex items-center justify-center shrink-0"
+                                    className="tap-active w-8 h-8 rounded-md bg-well text-secondary hover:text-ink flex items-center justify-center shrink-0"
                                     aria-label="ปิดหน้าต่าง"
                                 >
                                     <i className="fa-solid fa-xmark text-sm"></i>
                                 </button>
                             </div>
-                            <div className="bg-[#fafafa] dark:bg-[#141415] border hairline p-4 rounded-xl mb-5 max-h-[45vh] overflow-y-auto custom-scrollbar">
-                                <pre className="text-xs sm:text-sm text-[#171717] dark:text-[#ededed] whitespace-pre-wrap font-sans leading-relaxed">{message}</pre>
+                            <div className="p-6">
+                                <div className="bg-well border border-line p-4 rounded-md max-h-[45vh] overflow-y-auto custom-scrollbar">
+                                    <pre className="text-xs sm:text-sm text-ink whitespace-pre-wrap font-sans leading-relaxed">{message}</pre>
+                                </div>
                             </div>
-                            <div className="flex gap-2">
+                            <div className="flex gap-2 px-6 py-4 border-t border-line bg-well/40">
                                 <button
                                     onClick={onClose}
-                                    className="tap-active flex-1 h-11 bg-[#f0f0ef] dark:bg-[#232325] hover:bg-[#e4e4e7] dark:hover:bg-[#2e2e32] text-[#171717] dark:text-[#ededed] rounded-lg font-medium text-sm"
+                                    className="tap-active flex-1 h-10 bg-surface border border-line text-ink rounded-md font-medium text-sm"
                                 >
                                     ปิด
                                 </button>
@@ -518,9 +531,9 @@
                                         () => notify && notify('คัดลอกข้อความสำเร็จแล้ว', 'success'),
                                         () => notify && notify('ไม่สามารถคัดลอกข้อความได้', 'error')
                                     )}
-                                    className="tap-active flex-[1.5] h-11 bg-[#171717] dark:bg-[#ededed] hover:opacity-90 text-white dark:text-[#141415] rounded-lg font-medium text-sm flex items-center justify-center gap-2"
+                                    className="tap-active flex-[1.5] h-10 bg-accent rounded-md font-medium text-sm flex items-center justify-center gap-2"
                                 >
-                                    <i className="fa-regular fa-copy text-sm"></i> คัดลอกข้อความ
+                                    <i className="fa-regular fa-copy text-xs"></i> คัดลอกข้อความ
                                 </button>
                             </div>
                         </div>
@@ -530,7 +543,7 @@
         };
 
         // ============================================================
-        // ScannerTab Component (Scanner, Manual Entry, Cart Management)
+        // ScannerTab Component (Dispatch Console: Scanner + Manifest)
         // ============================================================
         const ScannerTab = ({ isVisible, userProfile, onSaveSuccess, onCartCountChange, notify }) => {
             const [currentItems, setCurrentItems] = useState([]);
@@ -742,7 +755,7 @@
                     html5QrCodeRef.current = html5QrCode;
                     const config = {
                         fps: 10,
-                        qrbox: (vw, vh) => ({ width: Math.min(256, Math.floor(vw * 0.78)), height: 148 }),
+                        qrbox: (vw, vh) => ({ width: Math.min(256, Math.floor(vw * 0.78)), height: 144 }),
                         aspectRatio: 1.0,
                         experimentalFeatures: { useBarCodeDetectorIfSupported: true }
                     };
@@ -924,10 +937,10 @@
 
                     if (window.confetti) {
                         window.confetti({
-                            particleCount: 110,
-                            spread: 70,
+                            particleCount: 100,
+                            spread: 68,
                             origin: { y: 0.6 },
-                            colors: ['#1d4ed8', '#3b82f6', '#16a34a', '#525252', '#e4e4e7']
+                            colors: ['#d9480f', '#f97316', '#161614', '#15803d', '#e2dfd7']
                         });
                     }
 
@@ -958,8 +971,8 @@
             const quickDateOptions = [
                 { label: 'วันนี้', offset: 0 },
                 { label: 'พรุ่งนี้', offset: 1 },
-                { label: '+2 วัน', offset: 2 },
-                { label: '+3 วัน', offset: 3 },
+                { label: '+2', offset: 2 },
+                { label: '+3', offset: 3 },
             ];
 
             const isSelectedDateUrgent = checkIsUrgent(dueDate);
@@ -973,29 +986,29 @@
                     {/* Save Success Overlay */}
                     {saveSuccess && (
                         <ModalPortal>
-                            <div className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-[1100] flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
-                                <div className="animate-pop-in my-auto bg-white dark:bg-[#19191b] border hairline p-8 rounded-2xl shadow-floating dark:shadow-floating-dark flex flex-col items-center text-center max-w-xs w-full">
-                                    <div className="w-14 h-14 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center mb-4">
-                                        <i className="fa-solid fa-check text-2xl"></i>
+                            <div className="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-[1100] flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
+                                <div className="animate-pop-in my-auto bg-surface border border-line p-8 rounded-xl shadow-float flex flex-col items-center text-center max-w-xs w-full">
+                                    <div className="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center mb-4">
+                                        <i className="fa-solid fa-check text-xl"></i>
                                     </div>
-                                    <h2 className="text-xl font-semibold text-[#171717] dark:text-[#ededed] mb-1">บันทึกสำเร็จ</h2>
-                                    <p className="text-sm text-[#737373] dark:text-[#85858b]">ข้อมูลถูกส่งเข้าระบบเรียบร้อยแล้ว</p>
+                                    <h2 className="text-xl font-semibold text-ink mb-1">บันทึกสำเร็จ</h2>
+                                    <p className="text-sm text-muted">ส่งข้อมูลเข้าระบบเรียบร้อยแล้ว</p>
                                 </div>
                             </div>
                         </ModalPortal>
                     )}
 
-                    {/* High-contrast Duplicate Warning Banner */}
+                    {/* Duplicate Warning Banner */}
                     {duplicateWarning && (
                         <ModalPortal>
                             <div className="fixed top-4 left-4 right-4 max-w-md mx-auto z-[1300] animate-slide-down">
-                                <div className="bg-[#dc2626] text-white px-4 py-3.5 rounded-xl shadow-floating flex items-center gap-3 border border-red-400/40">
+                                <div className="bg-[#b91c1c] text-white px-4 py-3.5 rounded-lg shadow-float flex items-center gap-3">
                                     <i className="fa-solid fa-triangle-exclamation text-base shrink-0"></i>
                                     <div className="flex-1 min-w-0">
                                         <p className="text-xs text-red-100">ตรวจพบบิลซ้ำ</p>
                                         <p className="text-sm font-medium leading-snug">{duplicateWarning}</p>
                                     </div>
-                                    <button onClick={() => setDuplicateWarning(null)} className="w-7 h-7 rounded-md bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 tap-active" aria-label="ปิด">
+                                    <button onClick={() => setDuplicateWarning(null)} className="w-7 h-7 rounded bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 tap-active" aria-label="ปิด">
                                         <i className="fa-solid fa-xmark text-xs"></i>
                                     </button>
                                 </div>
@@ -1006,34 +1019,34 @@
                     {/* Urgency Reason Modal */}
                     {showUrgencyModal && pendingItem && (
                         <ModalPortal>
-                            <div className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-[1000] flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
-                                <div className="animate-pop-in my-auto bg-white dark:bg-[#19191b] border hairline rounded-2xl p-6 w-full max-w-sm shadow-floating dark:shadow-floating-dark">
-                                    <div className="mb-5">
-                                        <h3 className="text-lg font-semibold text-[#171717] dark:text-[#ededed]">ระบุสาเหตุงานด่วน</h3>
-                                        <p className="text-xs text-[#737373] dark:text-[#85858b] mt-1">
-                                            เลขบิล <span className="font-mono font-medium text-[#171717] dark:text-[#ededed] tabular-nums">{pendingItem.code}</span>
+                            <div className="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-[1000] flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
+                                <div className="animate-pop-in my-auto bg-surface border border-line rounded-xl w-full max-w-sm shadow-float overflow-hidden">
+                                    <div className="px-6 py-4 border-b border-line">
+                                        <h3 className="text-base font-semibold text-ink">ระบุสาเหตุงานด่วน</h3>
+                                        <p className="text-xs text-muted mt-0.5">
+                                            บิล <span className="font-mono text-ink font-medium tabular-nums">{pendingItem.code}</span>
                                         </p>
                                     </div>
-                                    <div className="flex flex-col gap-2 mb-3">
+                                    <div className="p-6 space-y-2">
                                         <button
                                             onClick={() => handleConfirmUrgency('ด่วนมาก')}
-                                            className="tap-active w-full h-11 px-4 bg-[#dc2626] hover:bg-red-700 text-white rounded-lg font-medium text-sm flex items-center justify-center gap-2"
+                                            className="tap-active w-full h-11 px-4 bg-[#b91c1c] hover:bg-[#991b1b] text-white rounded-md font-medium text-sm flex items-center justify-center gap-2"
                                         >
                                             <span className="w-1.5 h-1.5 rounded-full bg-white"></span> ด่วนมาก
                                         </button>
                                         <button
                                             onClick={() => handleConfirmUrgency('ขายพึ่งลง TMS')}
-                                            className="tap-active w-full h-11 px-4 bg-[#f0f0ef] dark:bg-[#232325] hover:bg-[#e4e4e7] dark:hover:bg-[#2e2e32] border hairline text-[#171717] dark:text-[#ededed] rounded-lg font-medium text-sm flex items-center justify-center gap-2"
+                                            className="tap-active w-full h-11 px-4 bg-well hover:opacity-90 border border-line text-ink rounded-md font-medium text-sm flex items-center justify-center gap-2"
                                         >
-                                            <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span> ขายพึ่งลง TMS
+                                            <span className="w-1.5 h-1.5 rounded-full bg-amber-600"></span> ขายพึ่งลง TMS
+                                        </button>
+                                        <button
+                                            onClick={() => { setShowUrgencyModal(false); setPendingItem(null); }}
+                                            className="tap-active w-full h-10 text-muted hover:text-ink rounded-md font-medium text-sm mt-1"
+                                        >
+                                            ยกเลิก (ไม่เพิ่มบิลนี้)
                                         </button>
                                     </div>
-                                    <button
-                                        onClick={() => { setShowUrgencyModal(false); setPendingItem(null); }}
-                                        className="tap-active w-full h-10 text-[#737373] dark:text-[#85858b] hover:text-[#171717] dark:hover:text-[#ededed] rounded-lg font-medium text-sm"
-                                    >
-                                        ยกเลิก (ไม่เพิ่มบิลนี้)
-                                    </button>
                                 </div>
                             </div>
                         </ModalPortal>
@@ -1051,16 +1064,16 @@
                     {/* Clear Cart Confirmation Modal */}
                     {showClearConfirmModal && (
                         <ModalPortal>
-                            <div className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-[1000] flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
-                                <div className="animate-pop-in my-auto bg-white dark:bg-[#19191b] border hairline rounded-2xl p-6 w-full max-w-sm shadow-floating dark:shadow-floating-dark">
-                                    <h3 className="text-lg font-semibold text-[#171717] dark:text-[#ededed]">ล้างตะกร้าทั้งหมด?</h3>
-                                    <p className="text-sm text-[#525252] dark:text-[#a1a1a6] mt-1.5 mb-6">
-                                        รายการที่สแกนไว้ทั้ง <span className="font-semibold text-[#171717] dark:text-[#ededed] tabular-nums">{currentItems.length}</span> เที่ยวจะถูกลบออกจากตะกร้า
+                            <div className="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-[1000] flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
+                                <div className="animate-pop-in my-auto bg-surface border border-line rounded-xl p-6 w-full max-w-sm shadow-float">
+                                    <h3 className="text-base font-semibold text-ink">ล้างตะกร้าทั้งหมด?</h3>
+                                    <p className="text-sm text-secondary mt-1.5 mb-6">
+                                        รายการที่สแกนไว้ทั้ง <span className="font-mono font-semibold text-ink tabular-nums">{currentItems.length}</span> เที่ยวจะถูกลบออก
                                     </p>
                                     <div className="flex gap-2">
                                         <button
                                             onClick={() => setShowClearConfirmModal(false)}
-                                            className="tap-active flex-1 h-11 bg-[#f0f0ef] dark:bg-[#232325] text-[#171717] dark:text-[#ededed] rounded-lg font-medium text-sm"
+                                            className="tap-active flex-1 h-10 bg-well text-ink rounded-md font-medium text-sm"
                                         >
                                             ยกเลิก
                                         </button>
@@ -1070,7 +1083,7 @@
                                                 setShowClearConfirmModal(false);
                                                 if (notify) notify('ล้างตะกร้าเรียบร้อยแล้ว', 'info');
                                             }}
-                                            className="tap-active flex-1 h-11 bg-[#dc2626] hover:bg-red-700 text-white rounded-lg font-medium text-sm"
+                                            className="tap-active flex-1 h-10 bg-[#b91c1c] hover:bg-[#991b1b] text-white rounded-md font-medium text-sm"
                                         >
                                             ล้างทั้งหมด
                                         </button>
@@ -1083,79 +1096,79 @@
                     {/* Edit Bill Modal */}
                     {editingIndex !== null && (
                         <ModalPortal>
-                            <div className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-[1000] flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
-                                <div className="animate-pop-in my-auto bg-white dark:bg-[#19191b] border hairline rounded-2xl p-6 w-full max-w-sm shadow-floating dark:shadow-floating-dark">
-                                    <div className="flex justify-between items-start gap-3 mb-5">
+                            <div className="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-[1000] flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
+                                <div className="animate-pop-in my-auto bg-surface border border-line rounded-xl w-full max-w-sm shadow-float overflow-hidden">
+                                    <div className="flex justify-between items-start gap-3 px-6 py-4 border-b border-line">
                                         <div>
-                                            <h3 className="text-base font-semibold text-[#171717] dark:text-[#ededed]">แก้ไขรายละเอียดบิล</h3>
-                                            <p className="text-xs font-mono text-[#737373] dark:text-[#85858b] mt-0.5 tabular-nums">
+                                            <h3 className="text-base font-semibold text-ink">แก้ไขรายละเอียดบิล</h3>
+                                            <p className="text-xs font-mono text-muted mt-0.5 tabular-nums">
                                                 {currentItems[editingIndex] ? extractBaseCode(currentItems[editingIndex].code) : ''}
                                             </p>
                                         </div>
                                         <button
                                             onClick={() => setEditingIndex(null)}
-                                            className="tap-active w-8 h-8 rounded-lg bg-[#f0f0ef] dark:bg-[#232325] text-[#525252] dark:text-[#a1a1a6] flex items-center justify-center shrink-0"
+                                            className="tap-active w-8 h-8 rounded-md bg-well text-secondary flex items-center justify-center shrink-0"
                                             aria-label="ปิด"
                                         >
                                             <i className="fa-solid fa-xmark text-sm"></i>
                                         </button>
                                     </div>
 
-                                    <div className="space-y-4 mb-6">
+                                    <div className="p-6 space-y-4">
                                         <div>
-                                            <label className="text-xs text-[#737373] dark:text-[#85858b] mb-1.5 block">ประเภทการรับ</label>
-                                            <div className="grid grid-cols-3 gap-1 p-1 bg-[#f0f0ef] dark:bg-[#141415] rounded-lg border hairline">
-                                                <button type="button" onClick={() => setEditType('DC')} className={`tap-active h-9 text-xs font-medium rounded-md flex items-center justify-center gap-1.5 ${editType === 'DC' ? 'bg-white dark:bg-[#232325] text-[#171717] dark:text-[#ededed] shadow-subtle border hairline' : 'text-[#737373] dark:text-[#85858b]'}`}>
+                                            <label className="text-xs text-muted mb-1.5 block">ประเภทการรับ</label>
+                                            <div className="grid grid-cols-3 gap-1 p-1 bg-well rounded-md border border-line">
+                                                <button type="button" onClick={() => setEditType('DC')} className={`tap-active h-9 text-xs font-medium rounded flex items-center justify-center gap-1.5 ${editType === 'DC' ? 'bg-surface text-ink border border-line' : 'text-muted'}`}>
                                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> DC
                                                 </button>
-                                                <button type="button" onClick={() => setEditType('FACTORY')} className={`tap-active h-9 text-xs font-medium rounded-md flex items-center justify-center gap-1.5 ${editType === 'FACTORY' ? 'bg-white dark:bg-[#232325] text-[#171717] dark:text-[#ededed] shadow-subtle border hairline' : 'text-[#737373] dark:text-[#85858b]'}`}>
+                                                <button type="button" onClick={() => setEditType('FACTORY')} className={`tap-active h-9 text-xs font-medium rounded flex items-center justify-center gap-1.5 ${editType === 'FACTORY' ? 'bg-surface text-ink border border-line' : 'text-muted'}`}>
                                                     <span className="w-1.5 h-1.5 rounded-full bg-amber-600"></span> โรงตัด
                                                 </button>
-                                                <button type="button" onClick={() => setEditType('AKARA')} className={`tap-active h-9 text-xs font-medium rounded-md flex items-center justify-center gap-1.5 ${editType === 'AKARA' ? 'bg-white dark:bg-[#232325] text-[#171717] dark:text-[#ededed] shadow-subtle border hairline' : 'text-[#737373] dark:text-[#85858b]'}`}>
+                                                <button type="button" onClick={() => setEditType('AKARA')} className={`tap-active h-9 text-xs font-medium rounded flex items-center justify-center gap-1.5 ${editType === 'AKARA' ? 'bg-surface text-ink border border-line' : 'text-muted'}`}>
                                                     <span className="w-1.5 h-1.5 rounded-full bg-sky-600"></span> อัครา
                                                 </button>
                                             </div>
                                         </div>
 
                                         <div>
-                                            <label className="text-xs text-[#737373] dark:text-[#85858b] mb-1.5 block">โซนพื้นที่</label>
-                                            <div className="grid grid-cols-2 gap-1 p-1 bg-[#f0f0ef] dark:bg-[#141415] rounded-lg border hairline">
-                                                <button type="button" onClick={() => setEditIsUpcountry(false)} className={`tap-active h-9 text-xs font-medium rounded-md ${!editIsUpcountry ? 'bg-white dark:bg-[#232325] text-[#171717] dark:text-[#ededed] shadow-subtle border hairline' : 'text-[#737373] dark:text-[#85858b]'}`}>
+                                            <label className="text-xs text-muted mb-1.5 block">โซนพื้นที่</label>
+                                            <div className="grid grid-cols-2 gap-1 p-1 bg-well rounded-md border border-line">
+                                                <button type="button" onClick={() => setEditIsUpcountry(false)} className={`tap-active h-9 text-xs font-medium rounded ${!editIsUpcountry ? 'bg-surface text-ink border border-line' : 'text-muted'}`}>
                                                     พื้นที่ปกติ
                                                 </button>
-                                                <button type="button" onClick={() => setEditIsUpcountry(true)} className={`tap-active h-9 text-xs font-medium rounded-md ${editIsUpcountry ? 'bg-white dark:bg-[#232325] text-[#1d4ed8] dark:text-[#60a5fa] shadow-subtle border hairline' : 'text-[#737373] dark:text-[#85858b]'}`}>
+                                                <button type="button" onClick={() => setEditIsUpcountry(true)} className={`tap-active h-9 text-xs font-medium rounded ${editIsUpcountry ? 'bg-surface text-accent border border-line' : 'text-muted'}`}>
                                                     งาน ตจว.
                                                 </button>
                                             </div>
                                         </div>
 
                                         <div>
-                                            <label className="text-xs text-[#737373] dark:text-[#85858b] mb-1.5 block">วันที่กำหนดส่ง</label>
+                                            <label className="text-xs text-muted mb-1.5 block">วันที่กำหนดส่ง</label>
                                             <input
                                                 type="date"
                                                 value={editDueDate}
                                                 onChange={(e) => setEditDueDate(e.target.value)}
-                                                className="w-full h-11 px-3 bg-[#fafafa] dark:bg-[#141415] border hairline rounded-lg outline-none focus:border-[#1d4ed8] dark:focus:border-[#3b82f6] font-medium text-sm text-[#171717] dark:text-[#ededed] transition-colors"
+                                                className="w-full h-10 px-3 bg-well border border-line rounded-md outline-none text-sm font-medium text-ink tabular-nums"
                                             />
                                         </div>
 
                                         <div>
-                                            <label className="text-xs text-[#737373] dark:text-[#85858b] mb-1.5 block">หมายเหตุ</label>
+                                            <label className="text-xs text-muted mb-1.5 block">หมายเหตุ</label>
                                             <input
                                                 type="text"
                                                 value={editRemark}
                                                 onChange={(e) => setEditRemark(e.target.value)}
                                                 placeholder="เช่น ลูกค้าขอรับเช้า"
-                                                className="w-full h-11 px-3 bg-[#fafafa] dark:bg-[#141415] border hairline rounded-lg outline-none focus:border-[#1d4ed8] dark:focus:border-[#3b82f6] text-sm text-[#171717] dark:text-[#ededed] placeholder-[#737373] transition-colors"
+                                                className="w-full h-10 px-3 bg-well border border-line rounded-md outline-none text-sm text-ink placeholder:text-[var(--ink-muted)]"
                                             />
                                         </div>
                                     </div>
 
-                                    <div className="flex gap-2">
-                                        <button onClick={() => setEditingIndex(null)} className="tap-active flex-1 h-11 bg-[#f0f0ef] dark:bg-[#232325] text-[#525252] dark:text-[#a1a1a6] rounded-lg font-medium text-sm">
+                                    <div className="flex gap-2 px-6 py-4 border-t border-line bg-well/40">
+                                        <button onClick={() => setEditingIndex(null)} className="tap-active flex-1 h-10 bg-surface border border-line text-secondary rounded-md font-medium text-sm">
                                             ยกเลิก
                                         </button>
-                                        <button onClick={saveEditItem} className="tap-active flex-[1.5] h-11 bg-[#171717] dark:bg-[#ededed] hover:opacity-90 text-white dark:text-[#141415] rounded-lg font-medium text-sm">
+                                        <button onClick={saveEditItem} className="tap-active flex-[1.5] h-10 bg-accent rounded-md font-medium text-sm">
                                             บันทึก
                                         </button>
                                     </div>
@@ -1167,17 +1180,17 @@
                     {/* Confirm Save Batch Modal */}
                     {showConfirmModal && (
                         <ModalPortal>
-                            <div className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-[1000] flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
-                                <div className="animate-pop-in my-auto bg-white dark:bg-[#19191b] border hairline rounded-2xl p-6 w-full max-w-sm shadow-floating dark:shadow-floating-dark">
-                                    <h3 className="text-lg font-semibold text-[#171717] dark:text-[#ededed]">ยืนยันการส่งข้อมูล</h3>
-                                    <p className="text-sm text-[#525252] dark:text-[#a1a1a6] mt-1.5 mb-6">
-                                        กำลังส่งบิลทั้งหมด <span className="font-semibold text-[#171717] dark:text-[#ededed] tabular-nums">{currentItems.length}</span> เที่ยวเข้าระบบ
+                            <div className="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-[1000] flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
+                                <div className="animate-pop-in my-auto bg-surface border border-line rounded-xl p-6 w-full max-w-sm shadow-float">
+                                    <h3 className="text-base font-semibold text-ink">ยืนยันการส่งข้อมูล</h3>
+                                    <p className="text-sm text-secondary mt-1.5 mb-6">
+                                        กำลังส่งบิลทั้งหมด <span className="font-mono font-semibold text-ink tabular-nums">{currentItems.length}</span> เที่ยวเข้าระบบ
                                     </p>
                                     <div className="flex gap-2">
-                                        <button onClick={() => setShowConfirmModal(false)} className="tap-active flex-1 h-11 bg-[#f0f0ef] dark:bg-[#232325] text-[#171717] dark:text-[#ededed] rounded-lg font-medium text-sm">
+                                        <button onClick={() => setShowConfirmModal(false)} className="tap-active flex-1 h-10 bg-well text-ink rounded-md font-medium text-sm">
                                             ตรวจสอบก่อน
                                         </button>
-                                        <button onClick={() => { setShowConfirmModal(false); executeSaveBatch(); }} className="tap-active flex-[1.4] h-11 bg-[#1d4ed8] hover:bg-[#1e40af] dark:bg-[#3b82f6] dark:hover:bg-[#2563eb] text-white rounded-lg font-medium text-sm">
+                                        <button onClick={() => { setShowConfirmModal(false); executeSaveBatch(); }} className="tap-active flex-[1.4] h-10 bg-accent rounded-md font-medium text-sm">
                                             ยืนยันการส่ง
                                         </button>
                                     </div>
@@ -1186,138 +1199,144 @@
                         </ModalPortal>
                     )}
 
-                    {/* Control & Scanner Card (No top heading) */}
-                    <div className="bg-white dark:bg-[#19191b] border hairline rounded-2xl p-5 shadow-subtle space-y-5">
-                        {/* Camera View or Launch Control */}
+                    {/* ==========================================
+                        Unified Dispatch Terminal (Scanner + Input + Rules)
+                        ========================================== */}
+                    <section className="bg-surface border border-line rounded-xl overflow-hidden">
+                        {/* Camera Bay with Signature Corner Registration Marks */}
                         {isScanning ? (
-                            <div className="relative rounded-xl bg-[#0f0f10] overflow-hidden border hairline">
+                            <div className="relative bg-[#0c0d0e] overflow-hidden border-b border-line">
                                 <div id="reader" className="w-full h-72 sm:h-80"></div>
                                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                                    <div className="relative w-[78%] max-w-64 h-36 border-2 border-emerald-500/80 rounded-lg shadow-[0_0_0_9999px_rgba(0,0,0,0.48)] overflow-hidden">
-                                        <div className="laser-line absolute left-2 right-2 h-0.5 bg-emerald-400"></div>
+                                    <div className="relative w-[78%] max-w-64 h-36 border-2 border-[#f97316] shadow-[0_0_0_9999px_rgba(0,0,0,0.52)] overflow-hidden">
+                                        <div className="laser-line absolute left-2 right-2 h-0.5 bg-[#f97316]"></div>
                                     </div>
                                 </div>
                                 <button
                                     onClick={stopScanner}
-                                    className="tap-active absolute top-3 right-3 bg-[#19191b]/85 hover:bg-[#19191b] text-white w-10 h-10 rounded-lg z-10 border border-white/15 flex items-center justify-center"
+                                    className="tap-active absolute top-3 right-3 bg-[#18191c]/90 hover:bg-[#18191c] text-white w-9 h-9 rounded-md z-10 border border-white/15 flex items-center justify-center"
                                     aria-label="ปิดกล้อง"
                                 >
-                                    <i className="fa-solid fa-xmark text-base"></i>
+                                    <i className="fa-solid fa-xmark text-sm"></i>
                                 </button>
                                 <button
                                     onClick={toggleFlashlight}
-                                    className={`tap-active absolute top-3 left-3 w-10 h-10 rounded-lg z-10 flex items-center justify-center border ${
+                                    className={`tap-active absolute top-3 left-3 w-9 h-9 rounded-md z-10 flex items-center justify-center border ${
                                         isFlashlightOn
-                                            ? 'bg-amber-400 border-amber-300 text-[#141415]'
-                                            : 'bg-[#19191b]/85 border-white/15 text-white'
+                                            ? 'bg-amber-400 border-amber-300 text-[#111214]'
+                                            : 'bg-[#18191c]/90 border-white/15 text-white'
                                     }`}
                                     aria-label="ไฟฉาย"
                                 >
-                                    <i className="fa-solid fa-bolt text-sm"></i>
+                                    <i className="fa-solid fa-bolt text-xs"></i>
                                 </button>
-                                <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-md bg-[#141415]/85 text-white/90 text-xs whitespace-nowrap border border-white/10">
+                                <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded bg-[#111214]/90 text-white/90 text-xs whitespace-nowrap font-mono border border-white/10">
                                     วางบาร์โค้ด 10 หลักในกรอบ
                                 </div>
                             </div>
                         ) : (
                             <button
                                 onClick={startScanner}
-                                className="tap-active w-full h-24 sm:h-28 bg-[#171717] hover:bg-[#232325] dark:bg-[#ededed] dark:hover:bg-white text-white dark:text-[#141415] rounded-xl px-5 flex items-center justify-between border hairline"
+                                className="tap-active relative w-full h-28 bg-[#161614] dark:bg-[#0d0e10] hover:bg-[#232320] dark:hover:bg-[#14161a] text-[#f2f2ef] px-6 flex items-center justify-between border-b border-line"
                             >
+                                <span className="corner-mark corner-tl text-white/30"></span>
+                                <span className="corner-mark corner-tr text-white/30"></span>
+                                <span className="corner-mark corner-bl text-white/30"></span>
+                                <span className="corner-mark corner-br text-white/30"></span>
                                 <div className="text-left min-w-0">
                                     <div className="text-base sm:text-lg font-semibold leading-snug">เปิดกล้องสแกนบาร์โค้ด</div>
-                                    <div className="text-xs text-neutral-400 dark:text-neutral-600 mt-1">เลขเที่ยว 10 หลัก</div>
+                                    <div className="text-xs text-white/60 font-mono mt-1 tabular-nums">10 หลัก · ปี {String(new Date().getFullYear()).slice(-2)}</div>
                                 </div>
-                                <div className="w-12 h-12 rounded-lg bg-white/10 dark:bg-black/10 flex items-center justify-center shrink-0">
-                                    <i className="fa-solid fa-camera text-xl"></i>
+                                <div className="w-11 h-11 rounded-md bg-[#f97316] text-[#111214] flex items-center justify-center shrink-0">
+                                    <i className="fa-solid fa-barcode text-lg"></i>
                                 </div>
                             </button>
                         )}
 
-                        {/* Manual Numeric Input */}
-                        <form onSubmit={handleManualAdd} className="space-y-1.5">
+                        {/* Fused Manual Entry Row */}
+                        <form onSubmit={handleManualAdd} className="p-4 border-b border-line bg-well/45">
                             <div className="flex gap-2">
                                 <div className="relative flex-1 min-w-0">
-                                    <i className="fa-solid fa-hashtag absolute left-3.5 top-1/2 -translate-y-1/2 text-[#737373] dark:text-[#85858b] text-xs"></i>
                                     <input
                                         type="text"
                                         inputMode="numeric"
                                         maxLength={10}
                                         value={inputValue}
                                         onChange={(e) => setInputValue(e.target.value.replace(/\D/g, ''))}
-                                        placeholder="เลขบิล 4 หรือ 10 หลัก"
-                                        className="w-full h-12 pl-9 pr-3 bg-[#fafafa] dark:bg-[#141415] border hairline rounded-lg outline-none focus:border-[#1d4ed8] dark:focus:border-[#3b82f6] font-mono text-sm sm:text-base font-medium text-[#171717] dark:text-[#ededed] placeholder-[#737373] dark:placeholder-[#85858b] tabular-nums transition-colors"
+                                        placeholder="พิมพ์เลขบิล 4 หรือ 10 หลัก"
+                                        className="w-full h-11 px-3.5 bg-surface border border-line rounded-md outline-none focus:border-[var(--accent)] font-mono text-sm sm:text-base font-medium text-ink placeholder:text-[var(--ink-muted)] placeholder:font-sans tabular-nums"
                                     />
                                 </div>
                                 <button
                                     type="submit"
                                     disabled={!inputValue.trim()}
-                                    className="tap-active h-12 px-5 bg-[#1d4ed8] hover:bg-[#1e40af] dark:bg-[#3b82f6] dark:hover:bg-[#2563eb] disabled:bg-[#f0f0ef] dark:disabled:bg-[#232325] disabled:text-[#a1a1a6] dark:disabled:text-[#525252] text-white rounded-lg font-medium text-sm flex items-center justify-center gap-1.5 shrink-0"
+                                    className="tap-active h-11 px-5 bg-accent disabled:bg-well disabled:text-[var(--ink-muted)] rounded-md font-medium text-sm flex items-center justify-center gap-1.5 shrink-0"
                                 >
                                     <i className="fa-solid fa-plus text-xs"></i>
                                     <span>เพิ่ม</span>
                                 </button>
                             </div>
                             {previewManualCode && (
-                                <p className="text-xs text-[#525252] dark:text-[#a1a1a6] pl-1">
-                                    บันทึกเป็น <span className="font-mono font-medium text-[#1d4ed8] dark:text-[#60a5fa] tabular-nums">{previewManualCode}</span>
+                                <p className="text-xs text-secondary mt-2 flex items-center gap-1.5">
+                                    <span>จะบันทึกเป็น</span>
+                                    <span className="font-mono font-medium text-accent tabular-nums">{previewManualCode}</span>
                                 </p>
                             )}
                         </form>
 
-                        <div className="border-t hairline"></div>
-
-                        {/* One-Click Type & Zone Selectors */}
-                        <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
-                            <div className="sm:col-span-7">
-                                <label className="text-xs text-[#737373] dark:text-[#85858b] mb-2 block">ประเภทการรับ</label>
-                                <div className="grid grid-cols-3 gap-1 p-1 bg-[#f0f0ef] dark:bg-[#141415] rounded-lg border hairline">
+                        {/* Compact Rule Grid (Type / Zone / Due Date) */}
+                        <div className="divide-y divide-[var(--border)]">
+                            {/* Type Row */}
+                            <div className="px-4 py-3 flex items-center justify-between gap-3">
+                                <span className="text-xs text-muted shrink-0 w-16">ประเภท</span>
+                                <div className="grid grid-cols-3 gap-1 flex-1 p-0.5 bg-well rounded-md border border-line">
                                     <button
                                         type="button"
                                         onClick={() => setDeliveryType('DC')}
-                                        className={`tap-active h-10 px-2 text-xs font-medium rounded-md flex items-center justify-center gap-1.5 ${
+                                        className={`tap-active h-8 text-xs font-medium rounded flex items-center justify-center gap-1.5 ${
                                             deliveryType === 'DC'
-                                                ? 'bg-white dark:bg-[#232325] text-[#171717] dark:text-[#ededed] shadow-subtle border hairline'
-                                                : 'text-[#737373] dark:text-[#85858b] hover:text-[#171717] dark:hover:text-[#ededed]'
+                                                ? 'bg-surface text-ink border border-line'
+                                                : 'text-muted hover:text-ink'
                                         }`}
                                     >
-                                        <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span> DC
+                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"></span> DC
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setDeliveryType('FACTORY')}
-                                        className={`tap-active h-10 px-2 text-xs font-medium rounded-md flex items-center justify-center gap-1.5 ${
+                                        className={`tap-active h-8 text-xs font-medium rounded flex items-center justify-center gap-1.5 ${
                                             deliveryType === 'FACTORY'
-                                                ? 'bg-white dark:bg-[#232325] text-[#171717] dark:text-[#ededed] shadow-subtle border hairline'
-                                                : 'text-[#737373] dark:text-[#85858b] hover:text-[#171717] dark:hover:text-[#ededed]'
+                                                ? 'bg-surface text-ink border border-line'
+                                                : 'text-muted hover:text-ink'
                                         }`}
                                     >
-                                        <span className="w-2 h-2 rounded-full bg-amber-600 shrink-0"></span> โรงตัด
+                                        <span className="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0"></span> โรงตัด
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setDeliveryType('AKARA')}
-                                        className={`tap-active h-10 px-2 text-xs font-medium rounded-md flex items-center justify-center gap-1.5 ${
+                                        className={`tap-active h-8 text-xs font-medium rounded flex items-center justify-center gap-1.5 ${
                                             deliveryType === 'AKARA'
-                                                ? 'bg-white dark:bg-[#232325] text-[#171717] dark:text-[#ededed] shadow-subtle border hairline'
-                                                : 'text-[#737373] dark:text-[#85858b] hover:text-[#171717] dark:hover:text-[#ededed]'
+                                                ? 'bg-surface text-ink border border-line'
+                                                : 'text-muted hover:text-ink'
                                         }`}
                                     >
-                                        <span className="w-2 h-2 rounded-full bg-sky-600 shrink-0"></span> อัครา
+                                        <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0"></span> อัครา
                                     </button>
                                 </div>
                             </div>
 
-                            <div className="sm:col-span-5">
-                                <label className="text-xs text-[#737373] dark:text-[#85858b] mb-2 block">โซนพื้นที่</label>
-                                <div className="grid grid-cols-2 gap-1 p-1 bg-[#f0f0ef] dark:bg-[#141415] rounded-lg border hairline">
+                            {/* Zone Row */}
+                            <div className="px-4 py-3 flex items-center justify-between gap-3">
+                                <span className="text-xs text-muted shrink-0 w-16">โซนพื้นที่</span>
+                                <div className="grid grid-cols-2 gap-1 flex-1 p-0.5 bg-well rounded-md border border-line">
                                     <button
                                         type="button"
                                         onClick={() => setDeliveryZone('NORMAL')}
-                                        className={`tap-active h-10 px-2 text-xs font-medium rounded-md ${
+                                        className={`tap-active h-8 text-xs font-medium rounded ${
                                             deliveryZone === 'NORMAL'
-                                                ? 'bg-white dark:bg-[#232325] text-[#171717] dark:text-[#ededed] shadow-subtle border hairline'
-                                                : 'text-[#737373] dark:text-[#85858b] hover:text-[#171717] dark:hover:text-[#ededed]'
+                                                ? 'bg-surface text-ink border border-line'
+                                                : 'text-muted hover:text-ink'
                                         }`}
                                     >
                                         พื้นที่ปกติ
@@ -1325,98 +1344,93 @@
                                     <button
                                         type="button"
                                         onClick={() => setDeliveryZone('UPCOUNTRY')}
-                                        className={`tap-active h-10 px-2 text-xs font-medium rounded-md ${
+                                        className={`tap-active h-8 text-xs font-medium rounded ${
                                             deliveryZone === 'UPCOUNTRY'
-                                                ? 'bg-white dark:bg-[#232325] text-[#1d4ed8] dark:text-[#60a5fa] shadow-subtle border hairline'
-                                                : 'text-[#737373] dark:text-[#85858b] hover:text-[#171717] dark:hover:text-[#ededed]'
+                                                ? 'bg-surface text-accent border border-line'
+                                                : 'text-muted hover:text-ink'
                                         }`}
                                     >
                                         งาน ตจว.
                                     </button>
                                 </div>
                             </div>
-                        </div>
 
-                        {/* Due Date with Quick Pills */}
-                        <div className={`p-4 rounded-xl border transition-colors ${
-                            isSelectedDateUrgent
-                                ? 'bg-red-50/70 dark:bg-red-500/5 border-red-200 dark:border-red-500/25'
-                                : 'bg-[#fafafa] dark:bg-[#141415] hairline'
-                        }`}>
-                            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                                <label className={`text-xs font-medium flex items-center gap-2 ${isSelectedDateUrgent ? 'text-[#dc2626] dark:text-[#f87171]' : 'text-[#525252] dark:text-[#a1a1a6]'}`}>
-                                    <span>วันที่กำหนดส่ง</span>
-                                    {isSelectedDateUrgent && (
-                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#dc2626] text-white text-[11px] font-medium">
-                                            งานด่วน
-                                        </span>
-                                    )}
-                                </label>
-                                <div className="flex items-center gap-1 flex-wrap">
-                                    {quickDateOptions.map((opt) => {
-                                        const val = getLocalIsoDate(opt.offset);
-                                        const active = dueDate === val;
-                                        return (
-                                            <button
-                                                key={opt.label}
-                                                type="button"
-                                                onClick={() => setDueDate(val)}
-                                                className={`tap-active h-7 px-2.5 rounded-md text-xs font-medium border ${
-                                                    active
-                                                        ? (checkIsUrgent(val)
-                                                            ? 'bg-[#dc2626] border-[#dc2626] text-white'
-                                                            : 'bg-[#171717] border-[#171717] dark:bg-[#ededed] dark:border-[#ededed] text-white dark:text-[#141415]')
-                                                        : 'bg-white dark:bg-[#19191b] hairline text-[#525252] dark:text-[#a1a1a6] hover:text-[#171717] dark:hover:text-[#ededed]'
-                                                }`}
-                                            >
-                                                {opt.label}
-                                            </button>
-                                        );
-                                    })}
+                            {/* Due Date Row */}
+                            <div className={`px-4 py-3 space-y-2.5 transition-colors ${isSelectedDateUrgent ? 'bg-red-50/70 dark:bg-red-500/10' : ''}`}>
+                                <div className="flex items-center justify-between gap-2 flex-wrap">
+                                    <label className={`text-xs flex items-center gap-2 ${isSelectedDateUrgent ? 'text-[#b91c1c] dark:text-[#ef4444] font-medium' : 'text-muted'}`}>
+                                        <span>กำหนดส่ง</span>
+                                        {isSelectedDateUrgent && (
+                                            <span className="px-1.5 py-0.5 rounded bg-[#b91c1c] text-white text-[10px] font-medium">งานด่วน</span>
+                                        )}
+                                    </label>
+                                    <div className="flex items-center gap-1">
+                                        {quickDateOptions.map((opt) => {
+                                            const val = getLocalIsoDate(opt.offset);
+                                            const active = dueDate === val;
+                                            return (
+                                                <button
+                                                    key={opt.label}
+                                                    type="button"
+                                                    onClick={() => setDueDate(val)}
+                                                    className={`tap-active h-7 px-2 rounded text-xs font-medium border ${
+                                                        active
+                                                            ? (checkIsUrgent(val)
+                                                                ? 'bg-[#b91c1c] border-[#b91c1c] text-white'
+                                                                : 'bg-[#161614] border-[#161614] dark:bg-[#f2f2ef] dark:border-[#f2f2ef] text-[#f2f2ef] dark:text-[#111214]')
+                                                            : 'bg-surface border-line text-secondary hover:text-ink'
+                                                    }`}
+                                                >
+                                                    {opt.label}
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
                                 </div>
+                                <input
+                                    type="date"
+                                    required
+                                    value={dueDate}
+                                    onChange={(e) => setDueDate(e.target.value)}
+                                    className="w-full h-10 px-3 bg-surface border border-line rounded-md outline-none focus:border-[var(--accent)] font-mono text-sm font-medium text-ink tabular-nums"
+                                />
                             </div>
-                            <input
-                                type="date"
-                                required
-                                value={dueDate}
-                                onChange={(e) => setDueDate(e.target.value)}
-                                className="w-full h-11 px-3 bg-white dark:bg-[#19191b] border hairline rounded-lg outline-none focus:border-[#1d4ed8] dark:focus:border-[#3b82f6] font-medium text-[#171717] dark:text-[#ededed] text-sm tabular-nums transition-colors"
-                            />
                         </div>
-                    </div>
+                    </section>
 
-                    {/* Cart / Bill Queue Card */}
-                    <div className="relative bg-white dark:bg-[#19191b] border hairline rounded-2xl p-5 shadow-subtle overflow-hidden">
+                    {/* ==========================================
+                        Live Manifest Ticket (ตะกร้าบิล)
+                        ========================================== */}
+                    <section className="relative bg-surface border border-line rounded-xl overflow-hidden">
                         {isSaving && (
-                            <div className="absolute inset-0 bg-white/85 dark:bg-[#19191b]/85 backdrop-blur-[2px] z-30 flex flex-col items-center justify-center rounded-2xl">
-                                <div className="w-8 h-8 border-2 border-[#e4e4e7] dark:border-[#2e2e32] border-t-[#1d4ed8] dark:border-t-[#3b82f6] rounded-full animate-spin mb-3"></div>
-                                <span className="font-medium text-[#171717] dark:text-[#ededed] text-sm">กำลังส่งข้อมูลเข้าระบบ</span>
+                            <div className="absolute inset-0 bg-[var(--surface)]/90 backdrop-blur-[2px] z-30 flex flex-col items-center justify-center">
+                                <div className="w-7 h-7 border-2 border-line border-t-[var(--accent)] rounded-full animate-spin mb-3"></div>
+                                <span className="font-medium text-ink text-sm">กำลังส่งข้อมูลเข้าระบบ</span>
                             </div>
                         )}
 
-                        <div className="flex items-center justify-between gap-2 mb-4">
-                            <div className="flex items-baseline gap-2.5 min-w-0">
-                                <h3 className="text-base font-semibold text-[#171717] dark:text-[#ededed]">ตะกร้าบิล</h3>
-                                <span className="text-xs font-mono text-[#737373] dark:text-[#85858b] tabular-nums">
-                                    {currentItems.length} เที่ยว
+                        <div className="px-4 py-3.5 border-b border-line flex items-center justify-between gap-2">
+                            <div className="flex items-baseline gap-2 min-w-0">
+                                <h3 className="text-sm font-semibold text-ink">ใบคิวส่งบิล</h3>
+                                <span className="font-mono text-xs text-muted tabular-nums">
+                                    {String(currentItems.length).padStart(2, '0')} รายการ
                                 </span>
                             </div>
                             {currentItems.length > 0 && (
                                 <button
                                     onClick={() => setShowClearConfirmModal(true)}
-                                    className="tap-active h-8 px-2.5 rounded-md text-xs font-medium text-[#737373] dark:text-[#85858b] hover:text-[#dc2626] dark:hover:text-[#f87171] hover:bg-red-50 dark:hover:bg-red-500/10 flex items-center gap-1.5"
+                                    className="tap-active h-7 px-2 rounded text-xs font-medium text-muted hover:text-[#b91c1c] dark:hover:text-[#ef4444] hover:bg-red-50 dark:hover:bg-red-500/10"
                                 >
-                                    <i className="fa-regular fa-trash-can text-xs"></i> ล้างตะกร้า
+                                    ล้างทั้งหมด
                                 </button>
                             )}
                         </div>
 
-                        <div className="max-h-80 lg:max-h-96 overflow-y-auto custom-scrollbar space-y-2 pr-0.5">
+                        <div className="max-h-80 lg:max-h-[360px] overflow-y-auto custom-scrollbar divide-y divide-dashed divide-[var(--border)]">
                             {currentItems.length === 0 ? (
-                                <div className="py-12 px-4 rounded-xl border border-dashed hairline bg-[#fafafa] dark:bg-[#141415] flex flex-col items-center justify-center text-center">
-                                    <i className="fa-solid fa-inbox text-xl text-[#a1a1a6] dark:text-[#525252] mb-2.5"></i>
-                                    <p className="text-sm font-medium text-[#525252] dark:text-[#a1a1a6]">ตะกร้ายังว่าง</p>
-                                    <p className="text-xs text-[#737373] dark:text-[#85858b] mt-0.5">สแกนบาร์โค้ดหรือพิมพ์เลขบิลด้านบน</p>
+                                <div className="py-12 px-4 text-center">
+                                    <p className="text-sm font-medium text-secondary">ยังไม่มีบิลในคิว</p>
+                                    <p className="text-xs text-muted mt-1">สแกนบาร์โค้ดหรือกรอกเลขเที่ยวด้านบน</p>
                                 </div>
                             ) : (
                                 currentItems.map((item, index) => {
@@ -1431,7 +1445,7 @@
 
                                     if (isFactory) {
                                         dotColor = 'bg-amber-600';
-                                        typeLabel = 'รับโรงตัด';
+                                        typeLabel = 'โรงตัด';
                                         currentType = 'FACTORY';
                                     } else if (isAkara) {
                                         dotColor = 'bg-sky-600';
@@ -1442,45 +1456,43 @@
                                     return (
                                         <div
                                             key={`${item.code}-${index}`}
-                                            className="animate-slide-up flex items-center justify-between gap-3 px-3.5 py-3 bg-[#fafafa] dark:bg-[#141415] border hairline rounded-xl hover:border-[#d4d4d8] dark:hover:border-[#2e2e32] transition-colors"
+                                            className="animate-slide-up flex items-center gap-3 px-4 py-3 hover:bg-well/40 transition-colors"
                                         >
+                                            <span className="font-mono text-xs text-muted w-5 shrink-0 tabular-nums">
+                                                {String(currentItems.length - index).padStart(2, '0')}
+                                            </span>
                                             <div className="min-w-0 flex-1">
                                                 <div className="flex flex-wrap items-center gap-2">
                                                     <span className={`w-2 h-2 rounded-full shrink-0 ${dotColor}`}></span>
-                                                    <span className="font-mono font-medium text-sm sm:text-base text-[#171717] dark:text-[#ededed] tabular-nums">
+                                                    <span className="font-mono font-medium text-sm text-ink tabular-nums">
                                                         {extractBaseCode(item.code)}
                                                     </span>
-                                                    <span className="text-xs text-[#737373] dark:text-[#85858b]">
-                                                        {typeLabel}{isUpcountry ? ' · ตจว.' : ''}
+                                                    <span className="text-xs text-muted">
+                                                        {typeLabel}{isUpcountry ? ' / ตจว.' : ''}
                                                     </span>
                                                 </div>
-                                                <div className="flex flex-wrap items-center gap-2 mt-1 pl-4 text-xs">
-                                                    <span className={isUrgent ? 'text-[#dc2626] dark:text-[#f87171] font-medium' : 'text-[#737373] dark:text-[#85858b]'}>
+                                                <div className="flex flex-wrap items-center gap-2 mt-0.5 pl-4 text-xs">
+                                                    <span className={isUrgent ? 'text-[#b91c1c] dark:text-[#ef4444] font-medium' : 'text-muted'}>
                                                         ดิว {formatThaiDate(item.dueDate)}
                                                     </span>
-                                                    {item.urgencyTag === 'ด่วนมาก' && (
-                                                        <span className="px-1.5 py-0.5 rounded bg-red-50 dark:bg-red-500/15 text-[#dc2626] dark:text-[#f87171] text-[11px] font-medium">
-                                                            ด่วนมาก
-                                                        </span>
-                                                    )}
-                                                    {item.urgencyTag === 'ขายพึ่งลง TMS' && (
-                                                        <span className="px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[11px] font-medium">
-                                                            ขายพึ่งลง TMS
+                                                    {item.urgencyTag && (
+                                                        <span className="px-1.5 py-0 rounded bg-accent-soft text-accent text-[11px] font-medium">
+                                                            {item.urgencyTag}
                                                         </span>
                                                     )}
                                                     {!item.urgencyTag && isUrgent && (
-                                                        <span className="px-1.5 py-0.5 rounded bg-red-50 dark:bg-red-500/15 text-[#dc2626] dark:text-[#f87171] text-[11px] font-medium">
+                                                        <span className="px-1.5 py-0 rounded bg-red-50 dark:bg-red-500/15 text-[#b91c1c] dark:text-[#ef4444] text-[11px] font-medium">
                                                             ด่วน
                                                         </span>
                                                     )}
                                                     {item.remark && (
-                                                        <span className="text-[#525252] dark:text-[#a1a1a6] truncate max-w-full">
-                                                            หมายเหตุ: {item.remark}
+                                                        <span className="text-secondary truncate max-w-full">
+                                                            {item.remark}
                                                         </span>
                                                     )}
                                                 </div>
                                             </div>
-                                            <div className="flex items-center gap-1 shrink-0">
+                                            <div className="flex items-center gap-0.5 shrink-0">
                                                 <button
                                                     onClick={() => {
                                                         setEditingIndex(index);
@@ -1489,17 +1501,17 @@
                                                         setEditIsUpcountry(isUpcountry);
                                                         setEditRemark(item.remark || '');
                                                     }}
-                                                    className="tap-active w-9 h-9 rounded-lg text-[#737373] dark:text-[#85858b] hover:bg-[#f0f0ef] dark:hover:bg-[#232325] hover:text-[#171717] dark:hover:text-[#ededed] flex items-center justify-center"
+                                                    className="tap-active w-8 h-8 rounded text-muted hover:bg-well hover:text-ink flex items-center justify-center"
                                                     aria-label="แก้ไขบิล"
                                                 >
-                                                    <i className="fa-regular fa-pen-to-square text-sm"></i>
+                                                    <i className="fa-regular fa-pen-to-square text-xs"></i>
                                                 </button>
                                                 <button
                                                     onClick={() => updateCartInFirebase(currentItemsRef.current.filter((_, i) => i !== index))}
-                                                    className="tap-active w-9 h-9 rounded-lg text-[#737373] dark:text-[#85858b] hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-[#dc2626] dark:hover:text-[#f87171] flex items-center justify-center"
+                                                    className="tap-active w-8 h-8 rounded text-muted hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-[#b91c1c] dark:hover:text-[#ef4444] flex items-center justify-center"
                                                     aria-label="ลบบิล"
                                                 >
-                                                    <i className="fa-regular fa-trash-can text-sm"></i>
+                                                    <i className="fa-regular fa-trash-can text-xs"></i>
                                                 </button>
                                             </div>
                                         </div>
@@ -1508,30 +1520,30 @@
                             )}
                         </div>
 
-                        <div className="mt-4 pt-4 border-t hairline">
+                        <div className="p-3.5 border-t border-line bg-well/45">
                             <button
                                 onClick={() => setShowConfirmModal(true)}
                                 disabled={currentItems.length === 0 || isSaving}
-                                className="tap-active w-full h-12 px-5 rounded-lg bg-[#1d4ed8] hover:bg-[#1e40af] dark:bg-[#3b82f6] dark:hover:bg-[#2563eb] disabled:bg-[#f0f0ef] dark:disabled:bg-[#232325] disabled:text-[#a1a1a6] dark:disabled:text-[#525252] text-white font-medium text-sm flex items-center justify-center gap-2"
+                                className="tap-active w-full h-11 px-4 rounded-md bg-accent disabled:bg-well disabled:text-[var(--ink-muted)] font-medium text-sm flex items-center justify-center gap-2"
                             >
-                                <i className="fa-regular fa-paper-plane text-sm"></i>
-                                <span>ส่งข้อมูลเข้าระบบ{currentItems.length > 0 ? ` (${currentItems.length})` : ''}</span>
+                                <span>ส่งข้อมูลเข้าระบบ{currentItems.length > 0 ? ` (${currentItems.length} เที่ยว)` : ''}</span>
+                                <i className="fa-solid fa-arrow-right text-xs"></i>
                             </button>
                         </div>
-                    </div>
+                    </section>
 
-                    {/* Last Sent Message Card */}
+                    {/* Last Sent Message Strip */}
                     {lastSavedMessage && (
-                        <div className="bg-white dark:bg-[#19191b] border hairline rounded-2xl px-5 py-4 shadow-subtle flex items-center justify-between gap-3">
+                        <div className="bg-surface border border-line rounded-xl px-4 py-3 flex items-center justify-between gap-3">
                             <div className="min-w-0">
-                                <h4 className="text-sm font-medium text-[#171717] dark:text-[#ededed]">ข้อความแจ้งเตือนล่าสุด</h4>
-                                <p className="text-xs text-[#737373] dark:text-[#85858b] truncate mt-0.5">ดูหรือคัดลอกชุดที่ส่งล่าสุด</p>
+                                <p className="text-xs font-medium text-ink">ข้อความแจ้งเตือนชุดล่าสุด</p>
+                                <p className="text-[11px] text-muted truncate">กดคัดลอกเพื่อวางซ้ำในกลุ่ม LINE</p>
                             </div>
                             <button
                                 onClick={() => { setLineMessageToCopy(lastSavedMessage); setShowCopyModal(true); }}
-                                className="tap-active h-9 px-3.5 bg-[#f0f0ef] dark:bg-[#232325] hover:bg-[#e4e4e7] dark:hover:bg-[#2e2e32] text-[#171717] dark:text-[#ededed] border hairline rounded-lg font-medium text-xs whitespace-nowrap flex items-center gap-1.5 shrink-0"
+                                className="tap-active h-8 px-3 bg-well hover:opacity-90 border border-line text-ink rounded-md font-medium text-xs whitespace-nowrap flex items-center gap-1.5 shrink-0"
                             >
-                                <i className="fa-regular fa-copy text-xs"></i> คัดลอก
+                                <i className="fa-regular fa-copy text-[11px]"></i> คัดลอก
                             </button>
                         </div>
                     )}
@@ -1540,7 +1552,7 @@
         };
 
         // ============================================================
-        // HistoryTab Component (Daily Summary, Monthly KPIs, Chart, Excel)
+        // HistoryTab Component (Analytics Workbench)
         // ============================================================
         const HistoryTab = ({ isVisible, refreshTrigger, isDarkMode, notify }) => {
             const [selectedMonth, setSelectedMonth] = useState(() => getLocalIsoDate(0).substring(0, 7));
@@ -1686,7 +1698,7 @@
                 };
             }, [monthHistoryData, selectedMonth]);
 
-            // Render / update Chart.js bar chart: quiet neutral bars, single accent on peak day
+            // Chart.js: Graphite neutral bars, Signal Orange exclusively on peak day
             useEffect(() => {
                 if (!isVisible || !chartRef.current || !window.Chart) return;
 
@@ -1701,12 +1713,12 @@
 
                 const barColors = dataTotals.map((val, idx) => {
                     const isPeak = monthlyMetrics.peakValue > 0 && (idx + 1) === monthlyMetrics.peakDay;
-                    if (isPeak) return isDarkMode ? '#3b82f6' : '#1d4ed8';
-                    return isDarkMode ? '#3f3f46' : '#d4d4d8';
+                    if (isPeak) return isDarkMode ? '#f97316' : '#d9480f';
+                    return isDarkMode ? '#3f424a' : '#d4d1c7';
                 });
 
-                const tickColor = isDarkMode ? '#85858b' : '#737373';
-                const gridColor = isDarkMode ? 'rgba(237, 237, 237, 0.06)' : 'rgba(23, 23, 23, 0.06)';
+                const tickColor = isDarkMode ? '#7a7d86' : '#78756c';
+                const gridColor = isDarkMode ? 'rgba(242, 242, 239, 0.06)' : 'rgba(22, 22, 20, 0.07)';
 
                 chartInstance.current = new window.Chart(ctx, {
                     type: 'bar',
@@ -1716,9 +1728,9 @@
                             label: 'รวมเที่ยวส่ง',
                             data: dataTotals,
                             backgroundColor: barColors,
-                            borderRadius: 4,
+                            borderRadius: 2,
                             borderSkipped: false,
-                            maxBarThickness: 22,
+                            maxBarThickness: 24,
                         }]
                     },
                     options: {
@@ -1727,11 +1739,11 @@
                         plugins: {
                             legend: { display: false },
                             tooltip: {
-                                backgroundColor: isDarkMode ? '#232325' : '#171717',
-                                borderColor: isDarkMode ? 'rgba(237,237,237,0.1)' : 'transparent',
+                                backgroundColor: isDarkMode ? '#212327' : '#161614',
+                                borderColor: isDarkMode ? 'rgba(242,242,239,0.12)' : 'transparent',
                                 borderWidth: isDarkMode ? 1 : 0,
                                 padding: 10,
-                                cornerRadius: 8,
+                                cornerRadius: 6,
                                 titleFont: { family: "'LINE Seed Sans TH', sans-serif", size: 12, weight: '500' },
                                 bodyFont: { family: "'JetBrains Mono', 'LINE Seed Sans TH', sans-serif", size: 12 },
                                 callbacks: {
@@ -1762,7 +1774,7 @@
                                 }
                             }
                         },
-                        animation: { duration: 420, easing: 'easeOutQuart' }
+                        animation: { duration: 400, easing: 'easeOutQuart' }
                     }
                 });
 
@@ -1940,53 +1952,35 @@
                         notify={notify}
                     />
 
-                    {/* Daily Text Summary Generator Card */}
-                    <div className="bg-white dark:bg-[#19191b] border hairline rounded-2xl p-4 shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div className="min-w-0 flex-1">
-                            <label className="text-xs text-[#737373] dark:text-[#85858b] block mb-0.5">สรุปยอดส่งบิลรายวัน (LINE)</label>
-                            <input
-                                type="date"
-                                value={summaryDate}
-                                onChange={(e) => setSummaryDate(e.target.value)}
-                                className="bg-transparent text-sm sm:text-base font-medium text-[#171717] dark:text-[#ededed] outline-none w-full tabular-nums"
-                            />
-                        </div>
-                        <button
-                            onClick={handleGetDailySummary}
-                            disabled={isFetchingSummary}
-                            className="tap-active h-10 px-4 bg-[#171717] dark:bg-[#ededed] hover:opacity-90 disabled:opacity-50 text-white dark:text-[#141415] rounded-lg font-medium text-xs sm:text-sm flex items-center justify-center gap-2 shrink-0"
-                        >
-                            {isFetchingSummary && <i className="fa-solid fa-circle-notch animate-spin text-xs"></i>}
-                            ดึงข้อความ
-                        </button>
-                    </div>
-
-                    {/* Monthly Total KPI Card */}
-                    <div className="bg-white dark:bg-[#19191b] border hairline rounded-2xl p-5 shadow-subtle space-y-5">
-                        <div className="flex items-center justify-between gap-3">
-                            <div className="min-w-0 flex-1">
-                                <label className="text-xs text-[#737373] dark:text-[#85858b] block mb-0.5">ประจำเดือน</label>
+                    {/* ==========================================
+                        Main Workbench Ledger (Month KPIs + Ruled Today Bar + Chart)
+                        ========================================== */}
+                    <section className="bg-surface border border-line rounded-xl overflow-hidden">
+                        {/* Integrated Control Toolbar */}
+                        <div className="px-5 py-3.5 border-b border-line flex flex-wrap items-center justify-between gap-3 bg-well/45">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                                <span className="text-xs text-muted shrink-0">เดือน</span>
                                 <input
                                     type="month"
                                     value={selectedMonth}
                                     onChange={(e) => setSelectedMonth(e.target.value)}
-                                    className="bg-transparent text-base font-semibold text-[#171717] dark:text-[#ededed] outline-none w-full"
+                                    className="bg-transparent text-sm sm:text-base font-semibold text-ink outline-none cursor-pointer"
                                 />
                             </div>
                             <div className="flex items-center gap-1.5 shrink-0">
                                 <button
                                     onClick={handleExportExcel}
                                     disabled={isLoadingHistory || isExporting}
-                                    className="tap-active h-9 px-3 rounded-lg bg-[#f0f0ef] dark:bg-[#232325] hover:bg-[#e4e4e7] dark:hover:bg-[#2e2e32] border hairline text-[#171717] dark:text-[#ededed] font-medium text-xs flex items-center gap-1.5"
+                                    className="tap-active h-8 px-3 rounded-md bg-surface border border-line hover:bg-well text-ink font-medium text-xs flex items-center gap-1.5"
                                     title="ส่งออกไฟล์ Excel"
                                 >
                                     {isExporting ? <i className="fa-solid fa-circle-notch animate-spin text-xs"></i> : <i className="fa-regular fa-file-excel text-xs"></i>}
-                                    <span className="hidden sm:inline">Excel</span>
+                                    <span>Excel</span>
                                 </button>
                                 <button
                                     onClick={() => setLastFetchedMonth(null)}
                                     disabled={isLoadingHistory}
-                                    className="tap-active w-9 h-9 rounded-lg bg-[#f0f0ef] dark:bg-[#232325] hover:bg-[#e4e4e7] dark:hover:bg-[#2e2e32] border hairline text-[#525252] dark:text-[#a1a1a6] flex items-center justify-center"
+                                    className="tap-active w-8 h-8 rounded-md bg-surface border border-line hover:bg-well text-secondary flex items-center justify-center"
                                     title="รีเฟรชข้อมูล"
                                     aria-label="รีเฟรชข้อมูล"
                                 >
@@ -1995,77 +1989,101 @@
                             </div>
                         </div>
 
-                        <div className="pt-4 border-t hairline flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        {/* Monthly Total Hero Ledger */}
+                        <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-line">
                             <div>
-                                <p className="text-xs text-[#737373] dark:text-[#85858b] mb-1">
-                                    รวมยอดส่งบิล {formatMonthYearThai(selectedMonth)}
+                                <p className="text-xs text-muted mb-1.5">
+                                    ยอดส่งบิลรวม · {formatMonthYearThai(selectedMonth)}
                                 </p>
-                                <div className="flex items-baseline gap-2">
-                                    <span className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#171717] dark:text-[#ededed] tabular-nums leading-none">
+                                <div className="flex items-baseline gap-2.5">
+                                    <span className="text-5xl sm:text-6xl font-semibold tracking-tight text-ink tabular-nums leading-none">
                                         {monthlyMetrics.totalMonthCount}
                                     </span>
-                                    <span className="text-sm text-[#737373] dark:text-[#85858b]">เที่ยว</span>
+                                    <span className="text-sm text-muted">เที่ยว</span>
                                 </div>
                             </div>
-                            <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 hairline text-left sm:text-right">
+                            <div className="grid grid-cols-3 gap-6 sm:pl-6 sm:border-l border-line">
                                 <div>
-                                    <p className="text-xs text-[#737373] dark:text-[#85858b]">เฉลี่ย/วัน</p>
-                                    <p className="text-sm font-semibold text-[#171717] dark:text-[#ededed] tabular-nums mt-0.5">{monthlyMetrics.avgPerActiveDay}</p>
+                                    <p className="text-xs text-muted">เฉลี่ย/วัน</p>
+                                    <p className="font-mono text-lg font-medium text-ink tabular-nums mt-0.5">{monthlyMetrics.avgPerActiveDay}</p>
                                 </div>
                                 <div>
-                                    <p className="text-xs text-[#737373] dark:text-[#85858b]">วันสูงสุด</p>
-                                    <p className="text-sm font-semibold text-[#1d4ed8] dark:text-[#60a5fa] tabular-nums mt-0.5">
-                                        {monthlyMetrics.peakValue > 0 ? `${monthlyMetrics.peakDay} (${monthlyMetrics.peakValue})` : '-'}
+                                    <p className="text-xs text-muted">วันสูงสุด</p>
+                                    <p className="font-mono text-lg font-medium text-accent tabular-nums mt-0.5">
+                                        {monthlyMetrics.peakValue > 0 ? `${monthlyMetrics.peakDay}` : '-'}
+                                        {monthlyMetrics.peakValue > 0 && <span className="text-xs text-muted ml-1">({monthlyMetrics.peakValue})</span>}
                                     </p>
                                 </div>
                                 <div>
-                                    <p className="text-xs text-[#737373] dark:text-[#85858b]">งานด่วน</p>
-                                    <p className="text-sm font-semibold text-[#dc2626] dark:text-[#f87171] tabular-nums mt-0.5">{monthlyMetrics.totalUrgent}</p>
+                                    <p className="text-xs text-muted">งานด่วน</p>
+                                    <p className="font-mono text-lg font-medium text-[#b91c1c] dark:text-[#ef4444] tabular-nums mt-0.5">{monthlyMetrics.totalUrgent}</p>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    {/* Today Breakdown Grid (Numbers only) */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <div className="bg-white dark:bg-[#19191b] border hairline rounded-2xl p-4 shadow-subtle">
-                            <p className="text-xs text-[#737373] dark:text-[#85858b]">รวมวันนี้</p>
-                            <p className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tabular-nums mt-1.5 leading-none">{monthlyMetrics.todayTotal}</p>
+                        {/* Ruled Today Breakdown Strip (Single Unified Bar) */}
+                        <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)] border-b border-line bg-well/25">
+                            <div className="px-5 py-3.5">
+                                <p className="text-xs text-muted">รวมวันนี้</p>
+                                <p className="font-mono text-2xl font-medium text-ink tabular-nums mt-0.5">{monthlyMetrics.todayTotal}</p>
+                            </div>
+                            <div className="px-5 py-3.5 border-l border-line sm:border-l-0">
+                                <p className="text-xs text-muted">ก่อนเที่ยง</p>
+                                <p className="font-mono text-2xl font-medium text-ink tabular-nums mt-0.5">{monthlyMetrics.todayMorning}</p>
+                            </div>
+                            <div className="px-5 py-3.5">
+                                <p className="text-xs text-muted">รอบบ่าย</p>
+                                <p className="font-mono text-2xl font-medium text-ink tabular-nums mt-0.5">{monthlyMetrics.todayAfternoon}</p>
+                            </div>
+                            <div className="px-5 py-3.5 border-l border-line sm:border-l-0">
+                                <p className="text-xs text-muted">หลัง 18.00</p>
+                                <p className="font-mono text-2xl font-medium text-ink tabular-nums mt-0.5">{monthlyMetrics.todayEvening}</p>
+                            </div>
                         </div>
-                        <div className="bg-white dark:bg-[#19191b] border hairline rounded-2xl p-4 shadow-subtle">
-                            <p className="text-xs text-[#737373] dark:text-[#85858b]">ก่อนเที่ยง</p>
-                            <p className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tabular-nums mt-1.5 leading-none">{monthlyMetrics.todayMorning}</p>
-                        </div>
-                        <div className="bg-white dark:bg-[#19191b] border hairline rounded-2xl p-4 shadow-subtle">
-                            <p className="text-xs text-[#737373] dark:text-[#85858b]">รอบบ่าย</p>
-                            <p className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tabular-nums mt-1.5 leading-none">{monthlyMetrics.todayAfternoon}</p>
-                        </div>
-                        <div className="bg-white dark:bg-[#19191b] border hairline rounded-2xl p-4 shadow-subtle">
-                            <p className="text-xs text-[#737373] dark:text-[#85858b]">หลัง 18.00</p>
-                            <p className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tabular-nums mt-1.5 leading-none">{monthlyMetrics.todayEvening}</p>
-                        </div>
-                    </div>
 
-                    {/* Daily Volume Bar Chart */}
-                    <div className="bg-white dark:bg-[#19191b] border hairline rounded-2xl shadow-subtle overflow-hidden">
-                        <div className="px-5 py-4 border-b hairline flex items-baseline justify-between gap-2">
-                            <h3 className="text-sm font-semibold text-[#171717] dark:text-[#ededed]">จำนวนเที่ยวรายวัน</h3>
-                            <span className="text-xs font-mono text-[#737373] dark:text-[#85858b] tabular-nums">
-                                {monthlyMetrics.activeDays} วันที่มีรายการ
-                            </span>
-                        </div>
-                        <div className="p-4 sm:p-5">
-                            <div className="w-full h-64 sm:h-72 relative">
+                        {/* Daily Volume Chart */}
+                        <div className="p-5 sm:p-6">
+                            <div className="flex items-center justify-between gap-2 mb-4">
+                                <h3 className="text-sm font-semibold text-ink">จำนวนเที่ยวรายวัน</h3>
+                                <div className="flex items-center gap-3 text-xs text-muted">
+                                    <span className="inline-flex items-center gap-1.5">
+                                        <span className="w-2 h-2 rounded-xs bg-accent"></span> สูงสุด
+                                    </span>
+                                    <span className="font-mono tabular-nums">{monthlyMetrics.activeDays} วันทำงาน</span>
+                                </div>
+                            </div>
+                            <div className="w-full h-64 sm:h-72 lg:h-80 relative">
                                 <canvas ref={chartRef}></canvas>
                             </div>
                         </div>
-                    </div>
+                    </section>
+
+                    {/* Compact LINE Summary Strip */}
+                    <section className="bg-surface border border-line rounded-xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="min-w-0 flex-1">
+                            <label className="text-xs text-muted block mb-0.5">สรุปยอดส่งบิลรายวันสำหรับ LINE</label>
+                            <input
+                                type="date"
+                                value={summaryDate}
+                                onChange={(e) => setSummaryDate(e.target.value)}
+                                className="bg-transparent font-mono text-sm font-medium text-ink outline-none w-full tabular-nums"
+                            />
+                        </div>
+                        <button
+                            onClick={handleGetDailySummary}
+                            disabled={isFetchingSummary}
+                            className="tap-active h-10 px-4 bg-[#161614] dark:bg-[#f2f2ef] hover:opacity-90 disabled:opacity-50 text-[#f2f2ef] dark:text-[#111214] rounded-md font-medium text-xs sm:text-sm flex items-center justify-center gap-2 shrink-0"
+                        >
+                            {isFetchingSummary && <i className="fa-solid fa-circle-notch animate-spin text-xs"></i>}
+                            <span>ดึงข้อความสรุป</span>
+                        </button>
+                    </section>
                 </div>
             );
         };
 
         // ============================================================
-        // Root App Component (No Top Header; Locked Split View on Desktop)
+        // Root App Component (No Top Header; Split Dispatch Terminal)
         // ============================================================
         function App() {
             const [userProfile, setUserProfile] = useState(() => {
@@ -2162,33 +2180,38 @@
 
             if (!isLiffReady) {
                 return (
-                    <div className="min-h-screen flex flex-col items-center justify-center p-6">
-                        <div className="w-8 h-8 border-2 border-[#e4e4e7] dark:border-[#2e2e32] border-t-[#1d4ed8] dark:border-t-[#3b82f6] rounded-full animate-spin mb-3"></div>
-                        <p className="text-[#737373] dark:text-[#85858b] text-sm">กำลังเตรียมระบบ</p>
+                    <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-page">
+                        <div className="w-7 h-7 border-2 border-line border-t-[var(--accent)] rounded-full animate-spin mb-3"></div>
+                        <p className="text-muted text-sm">กำลังเตรียมระบบ</p>
                     </div>
                 );
             }
 
             if (!userProfile) {
                 return (
-                    <div className="min-h-screen flex items-center justify-center p-6">
-                        <div className="bg-white dark:bg-[#19191b] border hairline p-8 rounded-2xl max-w-sm w-full text-center shadow-subtle">
-                            <div className="w-14 h-14 bg-[#171717] dark:bg-[#ededed] text-white dark:text-[#141415] rounded-xl flex items-center justify-center mx-auto mb-5">
-                                <i className="fa-solid fa-qrcode text-2xl"></i>
+                    <div className="min-h-screen flex items-center justify-center p-6 bg-page">
+                        <div className="bg-surface border border-line rounded-xl p-8 max-w-sm w-full">
+                            <div className="flex items-center gap-3 mb-6">
+                                <div className="w-10 h-10 bg-accent rounded-md flex items-center justify-center shrink-0">
+                                    <i className="fa-solid fa-barcode text-lg"></i>
+                                </div>
+                                <div>
+                                    <h1 className="text-xl font-semibold text-ink leading-none">สแกนส่งบิล</h1>
+                                    <p className="text-xs text-muted mt-1">ระบบจัดส่งเอกสาร</p>
+                                </div>
                             </div>
-                            <h1 className="text-xl font-semibold text-[#171717] dark:text-[#ededed] mb-2">สแกนส่งบิล</h1>
-                            <p className="text-sm text-[#737373] dark:text-[#85858b] mb-6 leading-relaxed">
-                                เชื่อมต่อบัญชี LINE เพื่อยืนยันตัวตน<br />และซิงค์ตะกร้างานระหว่างเครื่อง
+                            <p className="text-sm text-secondary mb-6 leading-relaxed">
+                                เชื่อมต่อบัญชี LINE เพื่อยืนยันตัวตนและซิงค์ใบคิวงานระหว่างเครื่อง
                             </p>
                             <button
                                 onClick={() => { if (window.liff) window.liff.login(); }}
-                                className="tap-active w-full h-12 bg-[#06C755] hover:bg-[#05b34c] text-white font-medium rounded-lg flex items-center justify-center gap-2.5 text-sm"
+                                className="tap-active w-full h-11 bg-[#06C755] hover:bg-[#05b34c] text-white font-medium rounded-md flex items-center justify-center gap-2 text-sm"
                             >
-                                <i className="fa-brands fa-line text-xl"></i> เข้าสู่ระบบด้วย LINE
+                                <i className="fa-brands fa-line text-lg"></i> เข้าสู่ระบบด้วย LINE
                             </button>
                             <button
                                 onClick={() => setIsDarkMode(!isDarkMode)}
-                                className="tap-active mt-4 inline-flex items-center gap-2 text-xs text-[#737373] dark:text-[#85858b] hover:text-[#171717] dark:hover:text-[#ededed]"
+                                className="tap-active mt-4 inline-flex items-center gap-2 text-xs text-muted hover:text-ink"
                             >
                                 <i className={`fa-solid ${isDarkMode ? 'fa-sun' : 'fa-moon'} text-xs`}></i>
                                 {isDarkMode ? 'โหมดสว่าง' : 'โหมดมืด'}
@@ -2198,17 +2221,17 @@
                 );
             }
 
-            // Visibility Logic: Desktop always uses Split View; Mobile uses Tabs
+            // Visibility Logic: Desktop always uses Split View (5/7); Mobile uses Tabs
             const showScanner = isDesktop || activeTab === 'scan';
             const showHistory = isDesktop || activeTab === 'history';
 
             return (
-                <div className="min-h-screen pb-24 lg:pb-16 flex flex-col">
+                <div className="min-h-screen pb-24 lg:pb-16 flex flex-col bg-page">
                     <ToastBanner toast={toast} onClose={() => setToast(null)} />
 
-                    {/* Main Content Grid (No Top Header; Dual View locked on Desktop) */}
-                    <main className="flex-1 w-full mx-auto px-4 sm:px-6 pt-4 sm:pt-6 max-w-3xl lg:max-w-[1440px] lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
-                        <div className="w-full lg:col-span-6">
+                    {/* Main Asymmetric Split Workspace (No Top Header) */}
+                    <main className="flex-1 w-full mx-auto px-4 sm:px-6 pt-4 sm:pt-6 max-w-3xl lg:max-w-[1440px] lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start">
+                        <div className="w-full lg:col-span-5">
                             <ScannerTab
                                 isVisible={showScanner}
                                 userProfile={userProfile}
@@ -2217,7 +2240,7 @@
                                 notify={notify}
                             />
                         </div>
-                        <div className="w-full lg:col-span-6 lg:sticky lg:top-6">
+                        <div className="w-full lg:col-span-7 lg:sticky lg:top-6">
                             <HistoryTab
                                 isVisible={showHistory}
                                 refreshTrigger={refreshHistoryTrigger}
@@ -2228,43 +2251,43 @@
                     </main>
 
                     {/* Desktop Floating Corner Controls */}
-                    <div className="hidden lg:flex fixed bottom-5 right-5 z-40 items-center gap-1.5 p-1.5 rounded-xl bg-white dark:bg-[#19191b] border hairline shadow-floating dark:shadow-floating-dark">
+                    <div className="hidden lg:flex fixed bottom-5 right-5 z-40 items-center gap-1 p-1 rounded-lg bg-surface border border-line shadow-float">
                         <button
                             onClick={() => setIsDarkMode(!isDarkMode)}
-                            className="tap-active w-9 h-9 rounded-lg text-[#525252] dark:text-[#a1a1a6] hover:bg-[#f0f0ef] dark:hover:bg-[#232325] hover:text-[#171717] dark:hover:text-[#ededed] flex items-center justify-center"
+                            className="tap-active w-8 h-8 rounded text-secondary hover:bg-well hover:text-ink flex items-center justify-center"
                             title={isDarkMode ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด'}
                             aria-label="สลับโหมดสี"
                         >
-                            <i className={`fa-solid ${isDarkMode ? 'fa-sun' : 'fa-moon'} text-sm`}></i>
+                            <i className={`fa-solid ${isDarkMode ? 'fa-sun' : 'fa-moon'} text-xs`}></i>
                         </button>
-                        <div className="w-px h-5 bg-[#e4e4e7] dark:bg-[#2e2e32]"></div>
+                        <div className="w-px h-4 bg-[var(--border)]"></div>
                         <button
                             onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
-                            className="tap-active flex items-center gap-2 pl-1 pr-2 h-9 rounded-lg hover:bg-[#f0f0ef] dark:hover:bg-[#232325]"
+                            className="tap-active flex items-center gap-2 pl-1 pr-2 h-8 rounded hover:bg-well"
                             title="บัญชีผู้ใช้"
                         >
                             <img
                                 src={userProfile.pictureUrl}
                                 alt="profile"
-                                onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://placehold.co/80x80/171717/ffffff?text=U'; }}
-                                className="w-7 h-7 rounded-md object-cover bg-[#f0f0ef]"
+                                onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://placehold.co/80x80/161614/ffffff?text=U'; }}
+                                className="w-6 h-6 rounded object-cover bg-well"
                             />
-                            <span className="text-xs font-medium text-[#171717] dark:text-[#ededed] max-w-28 truncate">
+                            <span className="text-xs font-medium text-ink max-w-28 truncate">
                                 {userProfile.displayName}
                             </span>
-                            <i className={`fa-solid fa-chevron-up text-[10px] text-[#737373] dark:text-[#85858b] transition-transform ${isProfileMenuOpen ? 'rotate-180' : ''}`}></i>
+                            <i className={`fa-solid fa-chevron-up text-[9px] text-muted transition-transform ${isProfileMenuOpen ? 'rotate-180' : ''}`}></i>
                         </button>
                     </div>
 
                     {/* Mobile Floating Bottom Navigation Dock */}
                     <nav className="fixed bottom-4 left-0 right-0 z-40 pb-[env(safe-area-inset-bottom)] flex justify-center px-3 pointer-events-none lg:hidden">
-                        <div className="pointer-events-auto flex items-center gap-1 p-1.5 w-full max-w-sm rounded-xl bg-white dark:bg-[#19191b] border hairline shadow-floating dark:shadow-floating-dark">
+                        <div className="pointer-events-auto flex items-center gap-1 p-1 w-full max-w-sm rounded-lg bg-surface border border-line shadow-float">
                             <button
                                 onClick={() => setActiveTab('scan')}
-                                className={`tap-active flex-1 h-10 px-2 rounded-lg flex items-center justify-center gap-1.5 font-medium text-xs whitespace-nowrap ${
+                                className={`tap-active flex-1 h-10 px-2 rounded flex items-center justify-center gap-1.5 font-medium text-xs whitespace-nowrap ${
                                     activeTab === 'scan'
-                                        ? 'bg-[#171717] dark:bg-[#ededed] text-white dark:text-[#141415]'
-                                        : 'text-[#737373] dark:text-[#85858b]'
+                                        ? 'bg-[#161614] dark:bg-[#f2f2ef] text-[#f2f2ef] dark:text-[#111214]'
+                                        : 'text-muted'
                                 }`}
                             >
                                 <i className="fa-solid fa-barcode text-sm"></i>
@@ -2272,8 +2295,8 @@
                                 {cartCount > 0 && (
                                     <span className={`font-mono text-[11px] tabular-nums ${
                                         activeTab === 'scan'
-                                            ? 'text-neutral-300 dark:text-neutral-600'
-                                            : 'text-[#1d4ed8] dark:text-[#60a5fa]'
+                                            ? 'text-[#f97316]'
+                                            : 'text-accent'
                                     }`}>
                                         {cartCount}
                                     </span>
@@ -2281,19 +2304,19 @@
                             </button>
                             <button
                                 onClick={() => setActiveTab('history')}
-                                className={`tap-active flex-1 h-10 px-2 rounded-lg flex items-center justify-center gap-1.5 font-medium text-xs whitespace-nowrap ${
+                                className={`tap-active flex-1 h-10 px-2 rounded flex items-center justify-center gap-1.5 font-medium text-xs whitespace-nowrap ${
                                     activeTab === 'history'
-                                        ? 'bg-[#171717] dark:bg-[#ededed] text-white dark:text-[#141415]'
-                                        : 'text-[#737373] dark:text-[#85858b]'
+                                        ? 'bg-[#161614] dark:bg-[#f2f2ef] text-[#f2f2ef] dark:text-[#111214]'
+                                        : 'text-muted'
                                 }`}
                             >
                                 <i className="fa-solid fa-chart-column text-sm"></i>
                                 <span>สรุปยอด</span>
                             </button>
-                            <div className="w-px h-5 bg-[#e4e4e7] dark:bg-[#2e2e32] shrink-0 mx-0.5"></div>
+                            <div className="w-px h-5 bg-[var(--border)] shrink-0 mx-0.5"></div>
                             <button
                                 onClick={() => setIsDarkMode(!isDarkMode)}
-                                className="tap-active w-10 h-10 rounded-lg text-[#525252] dark:text-[#a1a1a6] hover:bg-[#f0f0ef] dark:hover:bg-[#232325] flex items-center justify-center shrink-0"
+                                className="tap-active w-10 h-10 rounded text-secondary hover:bg-well flex items-center justify-center shrink-0"
                                 title={isDarkMode ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด'}
                                 aria-label="สลับโหมดสี"
                             >
@@ -2301,15 +2324,15 @@
                             </button>
                             <button
                                 onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
-                                className="tap-active w-10 h-10 rounded-lg overflow-hidden border hairline shrink-0"
+                                className="tap-active w-10 h-10 rounded overflow-hidden border border-line shrink-0"
                                 title="บัญชีผู้ใช้"
                                 aria-label="บัญชีผู้ใช้"
                             >
                                 <img
                                     src={userProfile.pictureUrl}
                                     alt="profile"
-                                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://placehold.co/80x80/171717/ffffff?text=U'; }}
-                                    className="w-full h-full object-cover bg-[#f0f0ef]"
+                                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://placehold.co/80x80/161614/ffffff?text=U'; }}
+                                    className="w-full h-full object-cover bg-well"
                                 />
                             </button>
                         </div>
@@ -2319,17 +2342,17 @@
                     {isProfileMenuOpen && (
                         <ModalPortal>
                             <div className="fixed inset-0 z-[900]" onClick={() => setIsProfileMenuOpen(false)}></div>
-                            <div className="animate-pop-in fixed bottom-20 right-4 lg:bottom-20 lg:right-5 w-56 bg-white dark:bg-[#19191b] border hairline rounded-xl shadow-floating dark:shadow-floating-dark p-1.5 z-[910]">
-                                <div className="px-3 py-2.5 border-b hairline mb-1 flex items-center gap-2.5">
+                            <div className="animate-pop-in fixed bottom-20 right-4 lg:bottom-16 lg:right-5 w-56 bg-surface border border-line rounded-lg shadow-float p-1.5 z-[910]">
+                                <div className="px-3 py-2.5 border-b border-line mb-1 flex items-center gap-2.5">
                                     <img
                                         src={userProfile.pictureUrl}
                                         alt="profile"
-                                        onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://placehold.co/80x80/171717/ffffff?text=U'; }}
-                                        className="w-8 h-8 rounded-md object-cover"
+                                        onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://placehold.co/80x80/161614/ffffff?text=U'; }}
+                                        className="w-8 h-8 rounded object-cover"
                                     />
                                     <div className="min-w-0">
-                                        <p className="text-[11px] text-[#737373] dark:text-[#85858b]">เข้าสู่ระบบโดย</p>
-                                        <p className="text-sm font-medium text-[#171717] dark:text-[#ededed] truncate">{userProfile.displayName}</p>
+                                        <p className="text-[11px] text-muted">เข้าสู่ระบบโดย</p>
+                                        <p className="text-sm font-medium text-ink truncate">{userProfile.displayName}</p>
                                     </div>
                                 </div>
                                 <button
@@ -2339,7 +2362,7 @@
                                         setIsProfileMenuOpen(false);
                                         try { localStorage.removeItem('liff_profile_cache'); } catch (e) {}
                                     }}
-                                    className="tap-active w-full text-left px-3 py-2.5 text-sm font-medium text-[#dc2626] dark:text-[#f87171] hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg flex items-center gap-2"
+                                    className="tap-active w-full text-left px-3 py-2 text-sm font-medium text-[#b91c1c] dark:text-[#ef4444] hover:bg-red-50 dark:hover:bg-red-500/10 rounded flex items-center gap-2"
                                 >
                                     <i className="fa-solid fa-arrow-right-from-bracket text-xs"></i> ออกจากระบบ
                                 </button>
