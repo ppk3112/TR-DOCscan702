@@ -55,6 +55,8 @@
             --accent: #0071e3;
             --accent-hover: #0062c4;
             --accent-soft: #eef5ff;
+            --accent-text: #ffffff;
+            --accent-ring: rgba(0, 113, 227, 0.16);
             --dc: #059669;
             --factory: #ea580c;
             --akara: #4f46e5;
@@ -115,7 +117,7 @@
         .control-input:focus {
             background-color: var(--bg-surface);
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+            box-shadow: 0 0 0 3px var(--accent-ring);
             outline: none;
         }
 
@@ -135,7 +137,7 @@
 
         .btn-primary {
             background-color: var(--accent);
-            color: #ffffff;
+            color: var(--accent-text);
         }
 
         .btn-primary:hover:not(:disabled) {
@@ -201,6 +203,115 @@
 
         input[type="date"], input[type="month"] {
             color-scheme: light;
+        }
+
+
+        /* Native iOS Dark Mode */
+        html.theme-dark body {
+            color: #f5f5f7;
+        }
+        html.theme-dark input[type="date"],
+        html.theme-dark input[type="month"] {
+            color-scheme: dark;
+        }
+        html.theme-dark .floating-dock {
+            background: rgba(28, 28, 30, 0.86);
+        }
+        html.theme-dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.18);
+        }
+        html.theme-dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(255, 255, 255, 0.30);
+        }
+        html.theme-dark .bg-white {
+            background-color: #1c1c1e !important;
+        }
+        html.theme-dark .bg-white\/88 {
+            background-color: rgba(28, 28, 30, 0.88) !important;
+        }
+        html.theme-dark .bg-\[\#f2f2f7\] {
+            background-color: #2c2c2e !important;
+        }
+        html.theme-dark .hover\:bg-\[\#e5e5ea\]:hover {
+            background-color: #3a3a3c !important;
+        }
+        html.theme-dark .hover\:bg-\[\#f9f9fb\]:hover {
+            background-color: #252528 !important;
+        }
+        html.theme-dark .text-\[\#1c1c1e\] {
+            color: #f5f5f7 !important;
+        }
+        html.theme-dark .text-\[\#48484a\] {
+            color: #d1d1d6 !important;
+        }
+        html.theme-dark .text-\[\#6e6e73\] {
+            color: #98989f !important;
+        }
+        html.theme-dark .text-\[\#8e8e93\] {
+            color: #8e8e93 !important;
+        }
+        html.theme-dark .hover\:text-\[\#1c1c1e\]:hover {
+            color: #ffffff !important;
+        }
+        html.theme-dark .border-black\/\[0\.06\] {
+            border-color: rgba(255, 255, 255, 0.09) !important;
+        }
+        html.theme-dark .border-black\/15 {
+            border-color: rgba(255, 255, 255, 0.22) !important;
+        }
+        html.theme-dark .bg-black\/\[0\.06\] {
+            background-color: rgba(255, 255, 255, 0.09) !important;
+        }
+        html.theme-dark .divide-black\/\[0\.05\] > :not([hidden]) ~ :not([hidden]) {
+            border-color: rgba(255, 255, 255, 0.07) !important;
+        }
+        html.theme-dark .ring-black\/\[0\.06\] {
+            --tw-ring-color: rgba(255, 255, 255, 0.16) !important;
+        }
+        html.theme-dark .bg-red-50 {
+            background-color: rgba(255, 59, 48, 0.16) !important;
+        }
+        html.theme-dark .bg-red-50\/80 {
+            background-color: rgba(255, 59, 48, 0.16) !important;
+        }
+        html.theme-dark .border-red-200 {
+            border-color: rgba(255, 69, 58, 0.35) !important;
+        }
+        html.theme-dark .hover\:bg-red-50:hover,
+        html.theme-dark .hover\:bg-red-100:hover {
+            background-color: rgba(255, 59, 48, 0.24) !important;
+        }
+        html.theme-dark .text-\[\#d70015\] {
+            color: #ff6961 !important;
+        }
+        html.theme-dark .bg-amber-50 {
+            background-color: rgba(255, 159, 10, 0.16) !important;
+        }
+        html.theme-dark .hover\:bg-amber-100:hover {
+            background-color: rgba(255, 159, 10, 0.24) !important;
+        }
+        html.theme-dark .text-\[\#b45309\] {
+            color: #ffb340 !important;
+        }
+        html.theme-dark .bg-emerald-50 {
+            background-color: rgba(48, 209, 88, 0.16) !important;
+        }
+        html.theme-dark .text-emerald-600 {
+            color: #30d158 !important;
+        }
+        html.theme-dark .text-\[\#c2410c\] {
+            color: #fb923c !important;
+        }
+        html.theme-dark .text-\[\#3730a3\] {
+            color: #a5b4fc !important;
+        }
+        html.theme-dark .btn-primary:disabled {
+            background-color: #2c2c2e;
+            color: #636366;
+        }
+        html.theme-dark .theme-active-seg {
+            background-color: #3a3a3c !important;
+            color: #ffffff !important;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -314,6 +425,10 @@
                     return <svg {...props}><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>;
                 case 'barcode':
                     return <svg {...props}><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg>;
+                case 'palette':
+                    return <svg {...props}><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>;
+                case 'rotateCcw':
+                    return <svg {...props}><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>;
                 default:
                     return null;
             }
@@ -835,7 +950,7 @@
                             <div className="surface-modal p-6 w-full max-w-sm">
                                 <div className="flex items-center justify-between mb-3.5">
                                     <h3 className="text-base font-semibold text-[#1c1c1e]">ข้อความแจ้งเตือน</h3>
-                                    <button onClick={() => setShowCopyModal(false)} className="btn-ui w-9 h-9 rounded-full bg-[#f2f2f7] text-[#48484a] hover:bg-[#e5e5ea] flex items-center justify-center" aria-label="ปิด">
+                                    <button onClick={() => setShowCopyModal(false)} className="btn-ui w-9 h-9 rounded-full bg-[var(--bg-raised)] text-[#48484a] hover:bg-[var(--bg-hover)] flex items-center justify-center" aria-label="ปิด">
                                         <Icon name="x" size={16} />
                                     </button>
                                 </div>
@@ -873,14 +988,14 @@
                             <div className="surface-modal p-6 w-full max-w-sm">
                                 <div className="flex justify-between items-center mb-4">
                                     <h3 className="text-base font-semibold text-[#1c1c1e]">แก้ไขรายละเอียดบิล</h3>
-                                    <button onClick={() => setEditingIndex(null)} className="btn-ui w-9 h-9 rounded-full bg-[#f2f2f7] text-[#48484a] hover:bg-[#e5e5ea] flex items-center justify-center" aria-label="ปิด">
+                                    <button onClick={() => setEditingIndex(null)} className="btn-ui w-9 h-9 rounded-full bg-[var(--bg-raised)] text-[#48484a] hover:bg-[var(--bg-hover)] flex items-center justify-center" aria-label="ปิด">
                                         <Icon name="x" size={16} />
                                     </button>
                                 </div>
                                 <div className="space-y-4 mb-5">
                                     <div>
                                         <label className="text-xs font-medium text-[#6e6e73] mb-1.5 block ml-1">ประเภทการรับ</label>
-                                        <div className="grid grid-cols-3 bg-[#f2f2f7] p-1 rounded-[16px] gap-1">
+                                        <div className="grid grid-cols-3 bg-[var(--bg-raised)] p-1 rounded-[16px] gap-1">
                                             {typeOptions.map(opt => (
                                                 <button
                                                     key={opt.key}
@@ -896,9 +1011,9 @@
                                     </div>
                                     <div>
                                         <label className="text-xs font-medium text-[#6e6e73] mb-1.5 block ml-1">โซนพื้นที่</label>
-                                        <div className="grid grid-cols-2 bg-[#f2f2f7] p-1 rounded-[16px] gap-1">
+                                        <div className="grid grid-cols-2 bg-[var(--bg-raised)] p-1 rounded-[16px] gap-1">
                                             <button type="button" onClick={() => setEditIsUpcountry(false)} className={`btn-ui h-10 text-xs font-medium rounded-[12px] ${!editIsUpcountry ? 'bg-[#1c1c1e] text-white shadow-sm' : 'text-[#48484a] hover:text-[#1c1c1e]'}`}>พื้นที่ปกติ</button>
-                                            <button type="button" onClick={() => setEditIsUpcountry(true)} className={`btn-ui h-10 text-xs font-medium rounded-[12px] flex items-center justify-center gap-1.5 ${editIsUpcountry ? 'bg-[#0071e3] text-white shadow-sm' : 'text-[#48484a] hover:text-[#1c1c1e]'}`}>
+                                            <button type="button" onClick={() => setEditIsUpcountry(true)} className={`btn-ui h-10 text-xs font-medium rounded-[12px] flex items-center justify-center gap-1.5 ${editIsUpcountry ? 'bg-[var(--accent)] text-[var(--accent-text)] shadow-sm' : 'text-[#48484a] hover:text-[#1c1c1e]'}`}>
                                                 <Icon name="truck" size={14} /> ตจว.
                                             </button>
                                         </div>
@@ -920,11 +1035,11 @@
                     {showConfirmModal && (
                         <div className="fixed inset-0 bg-black/30 backdrop-blur-[2px] z-[100] flex items-center justify-center p-4 enter-fade">
                             <div className="surface-modal p-6 w-full max-w-xs text-center">
-                                <div className="w-12 h-12 rounded-full bg-[#eef5ff] text-[#0071e3] flex items-center justify-center mx-auto mb-3.5">
+                                <div className="w-12 h-12 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center mx-auto mb-3.5">
                                     <Icon name="send" size={20} />
                                 </div>
                                 <h3 className="text-base font-semibold text-[#1c1c1e]">ยืนยันส่งข้อมูล</h3>
-                                <p className="text-sm text-[#6e6e73] mt-1 mb-5">จำนวนทั้งหมด <span className="font-semibold text-[#0071e3] tabular">{currentItems.length}</span> เที่ยว</p>
+                                <p className="text-sm text-[#6e6e73] mt-1 mb-5">จำนวนทั้งหมด <span className="font-semibold text-[var(--accent)] tabular">{currentItems.length}</span> เที่ยว</p>
                                 <div className="flex gap-2.5">
                                     <button onClick={() => setShowConfirmModal(false)} className="btn-ui btn-secondary flex-1 h-11 rounded-full font-medium text-sm">ยกเลิก</button>
                                     <button onClick={() => { setShowConfirmModal(false); executeSaveBatch(); }} className="btn-ui btn-primary flex-1 h-11 rounded-full font-medium text-sm">ส่งข้อมูล</button>
@@ -974,7 +1089,7 @@
 
                         {/* Type Toggle + Zone Dropdown */}
                         <div className="relative">
-                            <div className="grid grid-cols-3 bg-[#f2f2f7] p-1 rounded-[16px] gap-1">
+                            <div className="grid grid-cols-3 bg-[var(--bg-raised)] p-1 rounded-[16px] gap-1">
                                 {typeOptions.map(opt => {
                                     const active = deliveryType === opt.key;
                                     return (
@@ -994,10 +1109,10 @@
 
                             {showZoneDropdown && (
                                 <div className="absolute top-full left-0 right-0 mt-1.5 p-1.5 bg-white rounded-[18px] shadow-[0_12px_32px_rgba(0,0,0,0.12)] border border-black/[0.06] z-20 grid grid-cols-2 gap-1.5 enter-fade">
-                                    <button onClick={() => { setDeliveryZone('NORMAL'); setShowZoneDropdown(false); }} className={`btn-ui h-10 text-xs font-medium rounded-[12px] ${deliveryZone === 'NORMAL' ? 'bg-[#1c1c1e] text-white' : 'bg-[#f2f2f7] text-[#48484a] hover:bg-[#e5e5ea]'}`}>
+                                    <button onClick={() => { setDeliveryZone('NORMAL'); setShowZoneDropdown(false); }} className={`btn-ui h-10 text-xs font-medium rounded-[12px] ${deliveryZone === 'NORMAL' ? 'bg-[#1c1c1e] text-white' : 'bg-[var(--bg-raised)] text-[#48484a] hover:bg-[var(--bg-hover)]'}`}>
                                         พื้นที่ปกติ
                                     </button>
-                                    <button onClick={() => { setDeliveryZone('UPCOUNTRY'); setShowZoneDropdown(false); }} className={`btn-ui h-10 text-xs font-medium rounded-[12px] flex items-center justify-center gap-1.5 ${deliveryZone === 'UPCOUNTRY' ? 'bg-[#0071e3] text-white' : 'bg-[#f2f2f7] text-[#48484a] hover:bg-[#e5e5ea]'}`}>
+                                    <button onClick={() => { setDeliveryZone('UPCOUNTRY'); setShowZoneDropdown(false); }} className={`btn-ui h-10 text-xs font-medium rounded-[12px] flex items-center justify-center gap-1.5 ${deliveryZone === 'UPCOUNTRY' ? 'bg-[var(--accent)] text-[var(--accent-text)]' : 'bg-[var(--bg-raised)] text-[#48484a] hover:bg-[var(--bg-hover)]'}`}>
                                         <Icon name="truck" size={14} /> งาน ตจว.
                                     </button>
                                 </div>
@@ -1028,7 +1143,7 @@
                     <div className="surface-card relative flex flex-col overflow-hidden lg:flex-1 lg:min-h-0">
                         {isSaving && (
                             <div className="absolute inset-0 bg-white/88 backdrop-blur-sm z-30 flex flex-col items-center justify-center rounded-[24px]">
-                                <Icon name="loader" size={28} className="text-[#0071e3] mb-2" />
+                                <Icon name="loader" size={28} className="text-[var(--accent)] mb-2" />
                                 <span className="font-medium text-[#1c1c1e] text-sm">กำลังส่งข้อมูล</span>
                             </div>
                         )}
@@ -1036,7 +1151,7 @@
                         <div className="flex justify-between items-center px-4 py-3.5 border-b border-black/[0.06] shrink-0">
                             <div className="flex items-center gap-2 min-w-0">
                                 <h3 className="text-sm font-semibold text-[#1c1c1e] truncate">รายการบิล</h3>
-                                <span className="text-xs font-medium text-[#0071e3] bg-[#eef5ff] px-2.5 py-0.5 rounded-full tabular shrink-0">
+                                <span className="text-xs font-medium text-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-0.5 rounded-full tabular shrink-0">
                                     {currentItems.length} เที่ยว
                                 </span>
                             </div>
@@ -1086,7 +1201,7 @@
                                                             <span className="text-[11px] font-medium bg-amber-50 text-[#b45309] px-2 py-0.5 rounded-full">ขายพึ่งลง TMS</span>
                                                         )}
                                                         {isUpcountry && (
-                                                            <span className="text-[11px] font-medium bg-[#eef5ff] text-[#0071e3] px-2 py-0.5 rounded-full">ตจว.</span>
+                                                            <span className="text-[11px] font-medium bg-[var(--accent-soft)] text-[var(--accent)] px-2 py-0.5 rounded-full">ตจว.</span>
                                                         )}
                                                         {item.remark && (
                                                             <span className="text-[11px] font-medium bg-[#f2f2f7] text-[#48484a] px-2 py-0.5 rounded-full truncate max-w-[180px]">{item.remark}</span>
@@ -1097,7 +1212,7 @@
                                             <div className="flex items-center gap-1.5 shrink-0">
                                                 <button
                                                     onClick={() => { setEditingIndex(index); setEditDueDate(item.dueDate); setEditType(currentType); setEditIsUpcountry(isUpcountry); setEditRemark(item.remark || ''); }}
-                                                    className="btn-ui w-9 h-9 rounded-full bg-[#f2f2f7] text-[#48484a] hover:bg-[#e5e5ea] flex items-center justify-center"
+                                                    className="btn-ui w-9 h-9 rounded-full bg-[var(--bg-raised)] text-[#48484a] hover:bg-[var(--bg-hover)] flex items-center justify-center"
                                                     aria-label="แก้ไข"
                                                 >
                                                     <Icon name="edit" size={15} />
@@ -1147,7 +1262,194 @@
             );
         };
 
-        const HistoryTab = ({ isActive, refreshTrigger }) => {
+        const DEFAULT_THEME = {
+            accent: '#0071e3',
+            surface: 'pearl'
+        };
+
+        const ACCENT_PRESETS = [
+            { name: 'น้ำเงิน', hex: '#0071e3' },
+            { name: 'เขียว', hex: '#059669' },
+            { name: 'คราม', hex: '#4f46e5' },
+            { name: 'กุหลาบ', hex: '#e11d48' },
+            { name: 'ส้ม', hex: '#ea580c' },
+            { name: 'กราไฟต์', hex: '#1c1c1e' }
+        ];
+
+        const SURFACE_PRESETS = [
+            { key: 'pearl', label: 'สว่าง', page: '#f2f2f7', surface: '#ffffff', raised: '#f2f2f7', hover: '#e5e5ea', dark: false },
+            { key: 'warm', label: 'อุ่น', page: '#f5f2eb', surface: '#fffdf9', raised: '#efeae0', hover: '#e5dfd3', dark: false },
+            { key: 'cool', label: 'เทาเย็น', page: '#edf1f6', surface: '#ffffff', raised: '#edf1f6', hover: '#e1e7ef', dark: false },
+            { key: 'dark', label: 'มืด', page: '#0b0b0d', surface: '#1c1c1e', raised: '#2c2c2e', hover: '#3a3a3c', dark: true }
+        ];
+
+        const normalizeHex = (hex) => {
+            if (!hex || typeof hex !== 'string') return DEFAULT_THEME.accent;
+            const clean = hex.trim();
+            return /^#[0-9a-fA-F]{6}$/.test(clean) ? clean.toLowerCase() : DEFAULT_THEME.accent;
+        };
+
+        const hexToRgb = (hex) => {
+            const h = normalizeHex(hex).slice(1);
+            return {
+                r: parseInt(h.slice(0, 2), 16),
+                g: parseInt(h.slice(2, 4), 16),
+                b: parseInt(h.slice(4, 6), 16)
+            };
+        };
+
+        const darkenHex = (hex, factor = 0.14) => {
+            const { r, g, b } = hexToRgb(hex);
+            const d = (v) => Math.max(0, Math.round(v * (1 - factor))).toString(16).padStart(2, '0');
+            return `#${d(r)}${d(g)}${d(b)}`;
+        };
+
+        const hexToRgba = (hex, alpha) => {
+            const { r, g, b } = hexToRgb(hex);
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        };
+
+        const getReadableTextColor = (hex) => {
+            const { r, g, b } = hexToRgb(hex);
+            const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            return luminance > 0.68 ? '#1c1c1e' : '#ffffff';
+        };
+
+        const applyThemeToDocument = (theme) => {
+            const accent = normalizeHex(theme && theme.accent);
+            const surfacePreset = SURFACE_PRESETS.find(s => s.key === (theme && theme.surface)) || SURFACE_PRESETS[0];
+            const rootStyle = document.documentElement.style;
+            rootStyle.setProperty('--accent', accent);
+            rootStyle.setProperty('--accent-hover', darkenHex(accent, 0.14));
+            rootStyle.setProperty('--accent-soft', hexToRgba(accent, 0.11));
+            rootStyle.setProperty('--accent-ring', hexToRgba(accent, 0.18));
+            rootStyle.setProperty('--accent-text', getReadableTextColor(accent));
+            const isDark = !!surfacePreset.dark;
+            document.documentElement.classList.toggle('theme-dark', isDark);
+            rootStyle.setProperty('--bg-page', surfacePreset.page);
+            rootStyle.setProperty('--bg-surface', surfacePreset.surface);
+            rootStyle.setProperty('--bg-raised', surfacePreset.raised);
+            rootStyle.setProperty('--bg-hover', surfacePreset.hover);
+            rootStyle.setProperty('--text-primary', isDark ? '#f5f5f7' : '#1c1c1e');
+            rootStyle.setProperty('--text-secondary', isDark ? '#d1d1d6' : '#48484a');
+            rootStyle.setProperty('--text-muted', isDark ? '#98989f' : '#6e6e73');
+            rootStyle.setProperty('--shadow-card', isDark
+                ? '0 2px 10px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08)'
+                : '0 2px 10px rgba(0, 0, 0, 0.035), 0 0 0 1px rgba(60, 60, 67, 0.055)');
+            rootStyle.setProperty('--shadow-float', isDark
+                ? '0 16px 40px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.12)'
+                : '0 14px 36px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06)');
+            rootStyle.setProperty('--shadow-dock', isDark
+                ? '0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12)'
+                : '0 8px 28px rgba(0, 0, 0, 0.11), 0 0 0 1px rgba(60, 60, 67, 0.07)');
+        };
+
+        const ThemeSettingsModal = ({ isOpen, theme, onPreview, onSave, onCancel, onReset, accountName }) => {
+            if (!isOpen) return null;
+            const currentAccent = normalizeHex(theme.accent);
+            const isPreset = ACCENT_PRESETS.some(p => p.hex === currentAccent);
+
+            return (
+                <div className="fixed inset-0 bg-black/30 backdrop-blur-[2px] z-[170] flex items-center justify-center p-4 enter-fade">
+                    <div className="surface-modal p-6 w-full max-w-sm">
+                        <div className="flex items-center justify-between mb-4">
+                            <div className="min-w-0">
+                                <h3 className="text-base font-semibold text-[#1c1c1e]">ตั้งค่าสีหน้าตาแอป</h3>
+                                <p className="text-xs text-[#6e6e73] truncate mt-0.5">บันทึกแยกสำหรับบัญชี {accountName}</p>
+                            </div>
+                            <button onClick={onCancel} className="btn-ui w-9 h-9 rounded-full bg-[var(--bg-raised)] text-[#48484a] hover:bg-[var(--bg-hover)] flex items-center justify-center shrink-0" aria-label="ปิด">
+                                <Icon name="x" size={16} />
+                            </button>
+                        </div>
+
+                        <div className="space-y-5 mb-6">
+                            <div>
+                                <div className="flex items-center justify-between mb-2">
+                                    <label className="text-xs font-medium text-[#6e6e73]">สีหลักของแอป</label>
+                                    <span className="text-xs font-medium text-[#48484a] tabular uppercase">{currentAccent}</span>
+                                </div>
+                                <div className="grid grid-cols-7 gap-2 items-center">
+                                    {ACCENT_PRESETS.map(preset => {
+                                        const active = currentAccent === preset.hex;
+                                        return (
+                                            <button
+                                                key={preset.hex}
+                                                type="button"
+                                                title={preset.name}
+                                                onClick={() => onPreview({ ...theme, accent: preset.hex })}
+                                                style={{ backgroundColor: preset.hex }}
+                                                className={`btn-ui aspect-square rounded-full flex items-center justify-center ${active ? 'ring-2 ring-offset-2 ring-[#1c1c1e]/40 scale-105' : 'hover:scale-105'}`}
+                                                aria-label={preset.name}
+                                            >
+                                                {active && <Icon name="check" size={14} strokeWidth={2.5} className={getReadableTextColor(preset.hex) === '#ffffff' ? 'text-white' : 'text-[#1c1c1e]'} />}
+                                            </button>
+                                        );
+                                    })}
+                                    <label
+                                        title="เลือกสีเอง"
+                                        className={`btn-ui aspect-square rounded-full cursor-pointer flex items-center justify-center border border-black/15 bg-[#f2f2f7] overflow-hidden relative ${!isPreset ? 'ring-2 ring-offset-2 ring-[#1c1c1e]/40' : ''}`}
+                                        style={!isPreset ? { backgroundColor: currentAccent } : undefined}
+                                    >
+                                        <input
+                                            type="color"
+                                            value={currentAccent}
+                                            onChange={(e) => onPreview({ ...theme, accent: e.target.value })}
+                                            className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
+                                            aria-label="เลือกสีเอง"
+                                        />
+                                        {isPreset ? (
+                                            <Icon name="plus" size={14} className="text-[#48484a]" />
+                                        ) : (
+                                            <Icon name="check" size={14} strokeWidth={2.5} className={getReadableTextColor(currentAccent) === '#ffffff' ? 'text-white' : 'text-[#1c1c1e]'} />
+                                        )}
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label className="text-xs font-medium text-[#6e6e73] mb-2 block">โทนพื้นหลัง</label>
+                                <div className="grid grid-cols-2 sm:grid-cols-4 bg-[var(--bg-raised)] p-1 rounded-[16px] gap-1">
+                                    {SURFACE_PRESETS.map(opt => {
+                                        const active = (theme.surface || 'pearl') === opt.key;
+                                        return (
+                                            <button
+                                                key={opt.key}
+                                                type="button"
+                                                onClick={() => onPreview({ ...theme, surface: opt.key })}
+                                                className={`btn-ui h-10 rounded-[12px] text-xs font-medium flex items-center justify-center gap-1.5 ${active ? 'theme-active-seg bg-white text-[#1c1c1e] shadow-sm' : 'text-[#48484a] hover:text-[#1c1c1e]'}`}
+                                            >
+                                                <span className="w-3 h-3 rounded-full border border-black/15 shrink-0" style={{ backgroundColor: opt.page }}></span>
+                                                <span>{opt.label}</span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={onReset}
+                                className="btn-ui btn-secondary h-11 px-3.5 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 shrink-0"
+                                title="รีเซ็ตค่าเริ่มต้น"
+                            >
+                                <Icon name="rotateCcw" size={14} /> รีเซ็ต
+                            </button>
+                            <button
+                                type="button"
+                                onClick={onSave}
+                                className="btn-ui btn-primary flex-1 h-11 rounded-full text-sm font-medium"
+                            >
+                                บันทึกธีม
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const HistoryTab = ({ isActive, refreshTrigger, accentColor, isDark }) => {
             const [selectedMonth, setSelectedMonth] = useState(new Date().toLocaleDateString('en-CA').substring(0, 7));
             const [summaryDate, setSummaryDate] = useState(new Date().toLocaleDateString('en-CA'));
             const [monthHistoryData, setMonthHistoryData] = useState([]);
@@ -1278,7 +1580,9 @@
                 const isCurrentMonth = todayStr.startsWith(selectedMonth);
                 const currentDay = parseInt(todayStr.split('-')[2], 10);
 
-                const barColors = labels.map(day => (isCurrentMonth && day === currentDay) ? '#0071e3' : '#d1d1d6');
+                const activeBarColor = normalizeHex(accentColor);
+                const inactiveBarColor = isDark ? '#3a3a3c' : '#d1d1d6';
+                const barColors = labels.map(day => (isCurrentMonth && day === currentDay) ? activeBarColor : inactiveBarColor);
 
                 chartInstance.current = new window.Chart(ctx, {
                     type: 'bar',
@@ -1288,7 +1592,7 @@
                             label: 'จำนวนเที่ยว',
                             data: dataTotals,
                             backgroundColor: barColors,
-                            hoverBackgroundColor: '#0071e3',
+                            hoverBackgroundColor: activeBarColor,
                             borderRadius: { topLeft: 8, topRight: 8, bottomLeft: 2, bottomRight: 2 },
                             borderSkipped: false,
                             maxBarThickness: 24
@@ -1300,7 +1604,7 @@
                         plugins: {
                             legend: { display: false },
                             tooltip: {
-                                backgroundColor: '#1c1c1e',
+                                backgroundColor: isDark ? '#2c2c2e' : '#1c1c1e',
                                 titleFont: { family: "'LINE Seed Sans TH', 'IBM Plex Sans Thai', sans-serif", size: 12, weight: '500' },
                                 bodyFont: { family: "'LINE Seed Sans TH', 'IBM Plex Sans Thai', sans-serif", size: 12 },
                                 padding: 10,
@@ -1317,11 +1621,11 @@
                                 beginAtZero: true,
                                 ticks: {
                                     stepSize: 1,
-                                    color: '#6e6e73',
+                                    color: isDark ? '#98989f' : '#6e6e73',
                                     font: { family: "'LINE Seed Sans TH', 'IBM Plex Sans Thai', sans-serif", size: 11 }
                                 },
                                 grid: {
-                                    color: 'rgba(60, 60, 67, 0.07)',
+                                    color: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(60, 60, 67, 0.07)',
                                     drawTicks: false
                                 },
                                 border: { display: false }
@@ -1329,7 +1633,7 @@
                             x: {
                                 grid: { display: false },
                                 ticks: {
-                                    color: '#6e6e73',
+                                    color: isDark ? '#98989f' : '#6e6e73',
                                     font: { family: "'LINE Seed Sans TH', 'IBM Plex Sans Thai', sans-serif", size: 11 }
                                 },
                                 border: { display: false }
@@ -1338,7 +1642,7 @@
                         animation: { duration: 420, easing: 'easeOutQuart' }
                     }
                 });
-            }, [stats, isActive, daysInMonth, selectedMonth]);
+            }, [stats, isActive, daysInMonth, selectedMonth, accentColor, isDark]);
 
             const handleExportExcel = async () => {
                 if (!window.ExcelJS) { setAlertMsg('ระบบสร้างไฟล์กำลังโหลด'); return; }
@@ -1494,7 +1798,7 @@
                             <div className="surface-modal p-6 w-full max-w-sm">
                                 <div className="flex items-center justify-between mb-3.5">
                                     <h3 className="text-base font-semibold text-[#1c1c1e]">สรุปยอดรายวัน</h3>
-                                    <button onClick={() => setShowCopyModal(false)} className="btn-ui w-9 h-9 rounded-full bg-[#f2f2f7] text-[#48484a] hover:bg-[#e5e5ea] flex items-center justify-center" aria-label="ปิด">
+                                    <button onClick={() => setShowCopyModal(false)} className="btn-ui w-9 h-9 rounded-full bg-[var(--bg-raised)] text-[#48484a] hover:bg-[var(--bg-hover)] flex items-center justify-center" aria-label="ปิด">
                                         <Icon name="x" size={16} />
                                     </button>
                                 </div>
@@ -1515,7 +1819,7 @@
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:pr-14 shrink-0">
                         <div className="surface-card p-3 flex items-center justify-between gap-2.5 pr-14 sm:pr-3">
                             <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                                <div className="w-10 h-10 rounded-[14px] bg-[#eef5ff] text-[#0071e3] flex items-center justify-center shrink-0">
+                                <div className="w-10 h-10 rounded-[14px] bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0">
                                     <Icon name="fileText" size={18} />
                                 </div>
                                 <div className="min-w-0 flex-1">
@@ -1567,21 +1871,21 @@
                         </div>
 
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4">
-                            <div className="bg-[#f2f2f7] rounded-[18px] p-3.5">
+                            <div className="bg-[var(--bg-raised)] rounded-[18px] p-3.5">
                                 <div className="text-xs text-[#6e6e73]">รวมวันนี้</div>
                                 <div className="text-2xl font-semibold text-[#1c1c1e] tabular mt-1">{todayTotal.toLocaleString('th-TH')}</div>
                             </div>
-                            <div className="bg-[#f2f2f7] rounded-[18px] p-3.5">
+                            <div className="bg-[var(--bg-raised)] rounded-[18px] p-3.5">
                                 <div className="text-xs text-[#6e6e73]">ก่อนเที่ยง</div>
                                 <div className="text-2xl font-semibold text-[#1c1c1e] tabular mt-1">{todayMorning.toLocaleString('th-TH')}</div>
                             </div>
-                            <div className="bg-[#f2f2f7] rounded-[18px] p-3.5">
+                            <div className="bg-[var(--bg-raised)] rounded-[18px] p-3.5">
                                 <div className="text-xs text-[#6e6e73]">รอบบ่าย</div>
                                 <div className="text-2xl font-semibold text-[#1c1c1e] tabular mt-1">{todayAfternoon.toLocaleString('th-TH')}</div>
                             </div>
-                            <div className="bg-[#eef5ff] rounded-[18px] p-3.5">
-                                <div className="text-xs text-[#0071e3]">หลัง 18.00 น.</div>
-                                <div className="text-2xl font-semibold text-[#0071e3] tabular mt-1">{todayEvening.toLocaleString('th-TH')}</div>
+                            <div className="bg-[var(--accent-soft)] rounded-[18px] p-3.5">
+                                <div className="text-xs text-[var(--accent)]">หลัง 18.00 น.</div>
+                                <div className="text-2xl font-semibold text-[var(--accent)] tabular mt-1">{todayEvening.toLocaleString('th-TH')}</div>
                             </div>
                         </div>
                     </div>
@@ -1595,10 +1899,10 @@
                             </h3>
                             <div className="flex items-center gap-3 text-[11px] text-[#6e6e73]">
                                 <span className="inline-flex items-center gap-1.5">
-                                    <span className="w-2.5 h-2.5 rounded-full bg-[#0071e3] inline-block"></span>วันนี้
+                                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] inline-block"></span>วันนี้
                                 </span>
                                 <span className="inline-flex items-center gap-1.5">
-                                    <span className="w-2.5 h-2.5 rounded-full bg-[#d1d1d6] inline-block"></span>วันอื่น
+                                    <span className={`w-2.5 h-2.5 rounded-full inline-block ${isDark ? 'bg-[#3a3a3c]' : 'bg-[#d1d1d6]'}`}></span>วันอื่น
                                 </span>
                             </div>
                         </div>
@@ -1623,6 +1927,9 @@
             const [activeTab, setActiveTab] = useState('scan');
             const [refreshHistoryTrigger, setRefreshHistoryTrigger] = useState(0);
             const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+            const [themeSettings, setThemeSettings] = useState(DEFAULT_THEME);
+            const [draftTheme, setDraftTheme] = useState(DEFAULT_THEME);
+            const [isThemeModalOpen, setIsThemeModalOpen] = useState(false);
 
             const wakeLockRef = useRef(null);
 
@@ -1631,6 +1938,76 @@
                     try { wakeLockRef.current = await navigator.wakeLock.request('screen'); }
                     catch (err) {}
                 }
+            };
+
+            // Apply saved theme immediately when account changes & sync from Firebase per account
+            useEffect(() => {
+                if (!userProfile || !userProfile.userId) {
+                    setThemeSettings(DEFAULT_THEME);
+                    applyThemeToDocument(DEFAULT_THEME);
+                    return;
+                }
+                const cacheKey = `app_theme_${userProfile.userId}`;
+                try {
+                    const cached = localStorage.getItem(cacheKey);
+                    if (cached) {
+                        const parsed = { ...DEFAULT_THEME, ...JSON.parse(cached) };
+                        setThemeSettings(parsed);
+                        applyThemeToDocument(parsed);
+                    } else {
+                        applyThemeToDocument(DEFAULT_THEME);
+                    }
+                } catch (e) {
+                    applyThemeToDocument(DEFAULT_THEME);
+                }
+
+                const themeRef = database.ref('userSettings/' + userProfile.userId + '/theme');
+                themeRef.on('value', (snapshot) => {
+                    const data = snapshot.val();
+                    if (data && typeof data === 'object') {
+                        const next = { ...DEFAULT_THEME, ...data };
+                        setThemeSettings(next);
+                        applyThemeToDocument(next);
+                        try { localStorage.setItem(cacheKey, JSON.stringify(next)); } catch (e) {}
+                    }
+                });
+                return () => themeRef.off();
+            }, [userProfile]);
+
+            const openThemeModal = () => {
+                setIsProfileMenuOpen(false);
+                setDraftTheme(themeSettings);
+                setIsThemeModalOpen(true);
+            };
+
+            const handlePreviewTheme = (nextTheme) => {
+                setDraftTheme(nextTheme);
+                applyThemeToDocument(nextTheme);
+            };
+
+            const handleSaveTheme = () => {
+                const cleanTheme = {
+                    accent: normalizeHex(draftTheme.accent),
+                    surface: SURFACE_PRESETS.some(s => s.key === draftTheme.surface) ? draftTheme.surface : 'pearl'
+                };
+                setThemeSettings(cleanTheme);
+                applyThemeToDocument(cleanTheme);
+                if (userProfile && userProfile.userId) {
+                    database.ref('userSettings/' + userProfile.userId + '/theme').set(cleanTheme);
+                    try { localStorage.setItem(`app_theme_${userProfile.userId}`, JSON.stringify(cleanTheme)); } catch (e) {}
+                }
+                setIsThemeModalOpen(false);
+            };
+
+            const handleCancelTheme = () => {
+                applyThemeToDocument(themeSettings);
+                setDraftTheme(themeSettings);
+                setIsThemeModalOpen(false);
+            };
+
+            const handleResetTheme = () => {
+                setDraftTheme(DEFAULT_THEME);
+                applyThemeToDocument(DEFAULT_THEME);
             };
 
             useEffect(() => {
@@ -1665,7 +2042,7 @@
             if (!isLiffReady) {
                 return (
                     <div className="min-h-screen flex flex-col items-center justify-center p-4">
-                        <Icon name="loader" size={28} className="text-[#0071e3] mb-3" />
+                        <Icon name="loader" size={28} className="text-[var(--accent)] mb-3" />
                         <p className="text-sm font-medium text-[#6e6e73]">กำลังเชื่อมต่อระบบ</p>
                     </div>
                 );
@@ -1675,7 +2052,7 @@
                 return (
                     <div className="min-h-screen flex items-center justify-center p-4">
                         <div className="surface-card p-8 max-w-xs w-full text-center">
-                            <div className="w-16 h-16 rounded-[20px] bg-[#eef5ff] text-[#0071e3] flex items-center justify-center mx-auto mb-5">
+                            <div className="w-16 h-16 rounded-[20px] bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center mx-auto mb-5">
                                 <Icon name="barcode" size={30} />
                             </div>
                             <h1 className="text-xl font-semibold text-[#1c1c1e] mb-1.5">สแกนส่งบิล</h1>
@@ -1710,6 +2087,16 @@
                                         <p className="text-sm font-semibold text-[#1c1c1e] truncate">{userProfile.displayName}</p>
                                     </div>
                                     <button
+                                        onClick={openThemeModal}
+                                        className="btn-ui w-full text-left px-3 h-10 text-sm font-medium text-[#1c1c1e] hover:bg-[var(--bg-raised)] rounded-[14px] flex items-center justify-between gap-2 mb-0.5"
+                                    >
+                                        <span className="flex items-center gap-2">
+                                            <Icon name="palette" size={16} className="text-[#48484a]" />
+                                            <span>ตั้งค่าสีแอป</span>
+                                        </span>
+                                        <span className="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0" style={{ backgroundColor: normalizeHex(themeSettings.accent) }}></span>
+                                    </button>
+                                    <button
                                         onClick={() => {
                                             liff.logout();
                                             setUserProfile(null);
@@ -1735,23 +2122,35 @@
                             <HistoryTab
                                 isActive={activeTab === 'history'}
                                 refreshTrigger={refreshHistoryTrigger}
+                                accentColor={isThemeModalOpen ? draftTheme.accent : themeSettings.accent}
+                                isDark={(isThemeModalOpen ? draftTheme.surface : themeSettings.surface) === 'dark'}
                             />
                         </div>
                     </main>
+
+                    <ThemeSettingsModal
+                        isOpen={isThemeModalOpen}
+                        theme={draftTheme}
+                        onPreview={handlePreviewTheme}
+                        onSave={handleSaveTheme}
+                        onCancel={handleCancelTheme}
+                        onReset={handleResetTheme}
+                        accountName={userProfile.displayName}
+                    />
 
                     {/* Floating iPhone-style pill tab bar for mobile/tablet */}
                     <nav className="fixed bottom-4 left-0 right-0 z-40 pb-[env(safe-area-inset-bottom)] flex justify-center px-4 pointer-events-none lg:hidden">
                         <div className="floating-dock p-1.5 rounded-full grid grid-cols-2 gap-1 w-full max-w-[300px] pointer-events-auto">
                             <button
                                 onClick={() => setActiveTab('scan')}
-                                className={`btn-ui h-12 rounded-full flex items-center justify-center gap-2 text-sm font-medium ${activeTab === 'scan' ? 'bg-[#0071e3] text-white shadow-sm' : 'text-[#48484a] hover:text-[#1c1c1e]'}`}
+                                className={`btn-ui h-12 rounded-full flex items-center justify-center gap-2 text-sm font-medium ${activeTab === 'scan' ? 'bg-[var(--accent)] text-[var(--accent-text)] shadow-sm' : 'text-[#48484a] hover:text-[#1c1c1e]'}`}
                             >
                                 <Icon name="barcode" size={18} />
                                 <span>สแกนบิล</span>
                             </button>
                             <button
                                 onClick={() => setActiveTab('history')}
-                                className={`btn-ui h-12 rounded-full flex items-center justify-center gap-2 text-sm font-medium ${activeTab === 'history' ? 'bg-[#0071e3] text-white shadow-sm' : 'text-[#48484a] hover:text-[#1c1c1e]'}`}
+                                className={`btn-ui h-12 rounded-full flex items-center justify-center gap-2 text-sm font-medium ${activeTab === 'history' ? 'bg-[var(--accent)] text-[var(--accent-text)] shadow-sm' : 'text-[#48484a] hover:text-[#1c1c1e]'}`}
                             >
                                 <Icon name="chart" size={18} />
                                 <span>สรุปยอด</span>
